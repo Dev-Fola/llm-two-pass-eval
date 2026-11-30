@@ -9,6 +9,7 @@ import time
 import requests
 
 GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta"
+GEMINI_DEFAULT_MODEL = "gemini-3.1-flash-lite"
 OLLAMA_DEFAULT_HOST = "http://localhost:11434"
 OLLAMA_DEFAULT_MODEL = "qwen2.5:7b"
 
@@ -25,7 +26,8 @@ class GeminiClient:
         self.api_key = api_key or os.environ.get("GEMINI_API_KEY")
         if not self.api_key:
             raise LLMError("GEMINI_API_KEY is not set. Copy .env.example to .env and add your key.")
-        self.model = model or os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite")
+        self.model = model or os.environ.get("GEMINI_MODEL", GEMINI_DEFAULT_MODEL)
+        self.json_mode = True  # turned off automatically for models that reject it
         self.min_interval = min_interval  # seconds between calls, to respect free-tier limits
         self.max_retries = max_retries
         self._last_call = 0.0
@@ -40,16 +42,16 @@ class GeminiClient:
                 if "generateContent" in m.get("supportedGenerationMethods", [])]
 
     def generate(self, prompt: str) -> dict:
-        body = {
-            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0, "responseMimeType": "application/json"},
-        }
         url = f"{GEMINI_BASE}/models/{self.model}:generateContent"
         delay = 10.0
         for attempt in range(self.max_retries):
             wait = self.min_interval - (time.time() - self._last_call)
             if wait > 0:
                 time.sleep(wait)
+            config = {"temperature": 0}
+            if self.json_mode:
+                config["responseMimeType"] = "application/json"
+            body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}], "generationConfig": config}
             start = time.time()
             print(f"  calling {self.model}...", flush=True)
             r = requests.post(url, headers=self._headers(), json=body, timeout=180)
@@ -61,11 +63,19 @@ class GeminiClient:
                 time.sleep(delay)
                 delay = min(delay * 2, 120)
                 continue
+            if r.status_code == 400 and self.json_mode and "json" in r.text.lower():
+                # Some models (Gemma among them) don't support JSON mode. The prompt already asks
+                # for JSON only, and the scorer strips code fences, so retry without it.
+                print(f"  {self.model} doesn't support JSON mode; continuing without it", flush=True)
+                self.json_mode = False
+                continue
             if r.status_code != 200:
                 raise LLMError(f"Gemini returned {r.status_code}: {r.text[:300]}")
             data = r.json()
             try:
-                text = "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
+                # Skip any "thought" parts some models return, and keep only the answer
+                text = "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"]
+                               if not p.get("thought"))
             except (KeyError, IndexError) as e:
                 raise LLMError(f"Unexpected response shape: {str(data)[:300]}") from e
             usage = data.get("usageMetadata", {})

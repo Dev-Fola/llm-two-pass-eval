@@ -30,9 +30,9 @@ def safe_name(model: str) -> str:
 
 
 def list_runs(results_dir: Path = RESULTS_DIR) -> dict[str, Path]:
-    """Every model that has results: the Gemini run in results/, local models in results/ollama-*/."""
+    """Every model with results: results/ (original Gemini run), results/gemini-*/, results/ollama-*/."""
     runs = {}
-    dirs = [results_dir] + sorted(results_dir.glob("ollama-*"))
+    dirs = [results_dir] + sorted(results_dir.glob("gemini-*")) + sorted(results_dir.glob("ollama-*"))
     for d in dirs:
         f = d / "results.csv"
         if f.exists():

@@ -123,7 +123,7 @@ def test_comparison_section(tmp_path):
     (results / "SUMMARY.md").write_text("# Results\n\nexisting table\n")
 
     section = update_summary(results)
-    assert "Local model: not run yet" in section
+    assert "Second model: not run yet" in section
 
     local = results / "ollama-qwen2.5-7b"
     local.mkdir()
@@ -141,3 +141,68 @@ def test_comparison_section(tmp_path):
     assert "qwen2.5:7b<br>(Ollama, on my machine)" in section
     assert "gemini-3.1-flash-lite<br>(Gemini API free tier)" in section
     assert "not run yet" not in section
+
+
+class FakeGemini(BaseHTTPRequestHandler):
+    """Rejects JSON mode the way models without it do, then answers normally."""
+    bodies = []
+
+    def log_message(self, *a):
+        pass
+
+    def do_POST(self):
+        body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        FakeGemini.bodies.append(body)
+        if "responseMimeType" in body["generationConfig"]:
+            code, payload = 400, {"error": {"message": "JSON mode is not enabled for models/gemma-4-31b-it"}}
+        else:
+            code, payload = 200, {"candidates": [{"content": {"parts": [
+                {"text": "thinking about it", "thought": True},
+                {"text": '```json\n{"discrepancies": [], "total_difference": 0}\n```'}]}}],
+                "usageMetadata": {"promptTokenCount": 50, "candidatesTokenCount": 10}}
+        out = json.dumps(payload).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(out)))
+        self.end_headers()
+        self.wfile.write(out)
+
+
+def test_gemini_api_model_without_json_mode(monkeypatch):
+    import llm
+    from scoring import parse_report
+
+    httpd = HTTPServer(("127.0.0.1", 0), FakeGemini)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    monkeypatch.setattr(llm, "GEMINI_BASE", f"http://127.0.0.1:{httpd.server_port}")
+    try:
+        c = llm.GeminiClient(api_key="test", model="gemma-4-31b-it", min_interval=0)
+        result = c.generate("prompt")
+    finally:
+        httpd.shutdown()
+    assert c.json_mode is False
+    assert "responseMimeType" not in FakeGemini.bodies[-1]["generationConfig"]
+    assert "thinking" not in result["text"]          # thought parts are dropped
+    assert parse_report(result["text"]) == {"discrepancies": [], "total_difference": 0}
+
+
+def test_each_model_gets_its_own_results_folder():
+    from run_eval import default_out
+    assert default_out("gemini", "gemini-3.1-flash-lite") == ROOT / "results"
+    assert default_out("gemini", "gemma-4-31b-it") == ROOT / "results" / "gemini-gemma-4-31b-it"
+    assert default_out("ollama", "qwen2.5:7b") == ROOT / "results" / "ollama-qwen2.5-7b"
+    assert default_out("gemini", "x", mock=True) == ROOT / "results-mock"
+
+
+def test_comparison_includes_gemini_api_models(tmp_path):
+    results = tmp_path / "results"
+    (results / "gemini-gemma-4-31b-it").mkdir(parents=True)
+    shutil.copy(ROOT / "results" / "results.csv", results / "results.csv")
+    rows = list(csv.DictReader(open(ROOT / "results" / "results.csv")))
+    with open(results / "gemini-gemma-4-31b-it" / "results.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=rows[0].keys())
+        w.writeheader()
+        w.writerows(dict(r, model="gemma-4-31b-it") for r in rows)
+    section = update_summary(results)
+    assert "gemma-4-31b-it<br>(Gemini API free tier)" in section
+    assert "Second model: not run yet" not in section

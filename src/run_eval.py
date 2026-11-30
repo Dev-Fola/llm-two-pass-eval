@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from compare_models import safe_name  # noqa: E402
-from llm import GeminiClient, LLMError, MockClient, OllamaClient  # noqa: E402
+from llm import GEMINI_DEFAULT_MODEL, GeminiClient, LLMError, MockClient, OllamaClient  # noqa: E402
 from prompts import audit_prompt, draft_prompt  # noqa: E402
 from scoring import parse_report, score  # noqa: E402
 
@@ -41,6 +41,18 @@ def load_env() -> None:
             if line and not line.startswith("#") and "=" in line:
                 k, v = line.split("=", 1)
                 os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+def default_out(provider: str, model: str, mock: bool = False) -> Path:
+    """Where a run's results go. The original Gemini run stays in results/; every other model
+    gets its own folder so runs never overwrite each other."""
+    if mock:
+        return ROOT / "results-mock"
+    if provider == "ollama":
+        return ROOT / "results" / f"ollama-{safe_name(model)}"
+    if model != GEMINI_DEFAULT_MODEL:
+        return ROOT / "results" / f"gemini-{safe_name(model)}"
+    return ROOT / "results"
 
 
 def cached_call(client, prompt: str, cache_file: Path) -> dict:
@@ -60,7 +72,7 @@ def main() -> None:
     ap.add_argument("--provider", choices=["gemini", "ollama"], default="gemini",
                     help="gemini (free tier, needs GEMINI_API_KEY) or ollama (local model, no key)")
     ap.add_argument("--model", default=None,
-                    help="Model id (Gemini default: gemini-3.1-flash-lite; Ollama default: qwen2.5:7b)")
+                    help="Model id, e.g. gemma-4-31b-it (Gemini default: gemini-3.1-flash-lite; Ollama default: qwen2.5:7b)")
     ap.add_argument("--num-ctx", type=int, default=8192, help="Ollama context window in tokens")
     ap.add_argument("--list-models", action="store_true", help="Print the models this provider can use")
     ap.add_argument("--out", default=None, help="Results folder (default results/ or results-mock/)")
@@ -85,14 +97,7 @@ def main() -> None:
         except LLMError as e:
             sys.exit(str(e))
 
-    if args.out:
-        out = Path(args.out)
-    elif args.mock:
-        out = ROOT / "results-mock"
-    elif args.provider == "ollama":
-        out = ROOT / "results" / f"ollama-{safe_name(client.model)}"
-    else:
-        out = ROOT / "results"
+    out = Path(args.out) if args.out else default_out(args.provider, client.model, args.mock)
     raw_dir = out / "raw" / safe_name(client.model)
     rows = []
     for n, claim in enumerate(claims, 1):

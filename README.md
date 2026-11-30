@@ -26,7 +26,7 @@ Model: `gemini-3.1-flash-lite` (free tier) · 25 claims · 139 planted discrepan
 | Tokens per claim | 1,582 | 3,609 (2.3x) |
 | Model time per claim | 6.7 s | 18.5 s |
 
-**Second model:** the pipeline also runs a free local model through [Ollama](#second-model-a-local-model-through-ollama), and `results/SUMMARY.md` has a model-by-model comparison that fills in as each model is run. The local run hasn't been done yet, so only the Gemini results above are real measurements.
+**More models:** the same claims can be run through Gemma, Google's open model, on the same free API key, or through a local model with [Ollama](#second-model-a-local-model-through-ollama). `results/SUMMARY.md` has a model-by-model comparison that gains a column for each model run.
 
 Full output: [`results/SUMMARY.md`](results/SUMMARY.md), [`results/VARIANTS.md`](results/VARIANTS.md), per-claim scores in [`results/results.csv`](results/results.csv), and every raw model response in `results/raw/`.
 
@@ -98,6 +98,17 @@ Free-tier limits are low and models sometimes return "high demand" errors, so ca
 python src/variants.py   # re-score with totals computed in code (no API calls)
 python -m pytest -q       # generator, scorer, end-to-end mock run, and dashboard (needs dashboard/requirements.txt; skipped otherwise)
 ```
+
+## Second model: Gemma on the same free key
+
+Gemma is Google's open-weights model family, and the Gemini API serves it on the free tier, so it uses the key you already have:
+
+```bash
+python src/run_eval.py --model gemma-4-31b-it --limit 3   # quick check
+python src/run_eval.py --model gemma-4-31b-it             # all 25 claims
+```
+
+`--list-models` shows every model your key can use. Results go to `results/gemini-<model>/`, and the comparison in `results/SUMMARY.md` updates automatically. Some models reject the API's JSON mode. When that happens, the client says so and carries on without it, since the prompt already asks for JSON only.
 
 ## Second model: a local model through Ollama
 
