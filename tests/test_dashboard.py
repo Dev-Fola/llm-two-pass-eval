@@ -76,3 +76,26 @@ def test_app_filter_by_outcome():
     assert not at.exception, at.exception
     assert at.metric[1].value == "100%"   # every claim the audit fixed is correct after two passes
     assert at.metric[0].value == "0%"
+
+
+def test_app_switches_between_models():
+    pytest.importorskip("streamlit")
+    import shutil
+    from streamlit.testing.v1 import AppTest
+
+    fake = ROOT / "results" / "ollama-test-model"
+    fake.mkdir()
+    try:
+        rows = list(csv.DictReader(open(data.RESULTS_CSV)))
+        with open(fake / "results.csv", "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=rows[0].keys())
+            w.writeheader()
+            w.writerows(dict(r, model="test:model") for r in rows)
+        at = AppTest.from_file(str(ROOT / "dashboard" / "app.py"), default_timeout=60).run()
+        box = at.sidebar.selectbox[0]
+        assert len(box.options) == 2
+        box.set_value("test:model (local, Ollama)").run()
+        assert not at.exception, at.exception
+        assert "test:model" in at.caption[0].value
+    finally:
+        shutil.rmtree(fake)

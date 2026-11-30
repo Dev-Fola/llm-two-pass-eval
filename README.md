@@ -26,6 +26,8 @@ Model: `gemini-3.1-flash-lite` (free tier) · 25 claims · 139 planted discrepan
 | Tokens per claim | 1,582 | 3,609 (2.3x) |
 | Model time per claim | 6.7 s | 18.5 s |
 
+**Second model:** the pipeline also runs a free local model through [Ollama](#second-model-a-local-model-through-ollama), and `results/SUMMARY.md` has a model-by-model comparison that fills in as each model is run. The local run hasn't been done yet, so only the Gemini results above are real measurements.
+
 Full output: [`results/SUMMARY.md`](results/SUMMARY.md), [`results/VARIANTS.md`](results/VARIANTS.md), per-claim scores in [`results/results.csv`](results/results.csv), and every raw model response in `results/raw/`.
 
 ### What I found
@@ -88,7 +90,7 @@ python src/run_eval.py            # full run (resumes automatically if interrupt
 
 No key? `python src/run_eval.py --mock` runs the whole pipeline offline with a fake model, so you can see how it works. The mock results say nothing about real model quality.
 
-Other options: `--model <id>` to test a different Gemini model, `--list-models` to see what your key can use.
+Other options: `--model <id>` to test a different Gemini model, `--list-models` to see what your key can use, `--provider ollama` to use a local model (next section).
 
 Free-tier limits are low and models sometimes return "high demand" errors, so calls are spaced several seconds apart, failures retry automatically, and every response is cached in `results/raw/`. If you hit a daily limit, run the same command the next day and it picks up where it stopped.
 
@@ -96,6 +98,46 @@ Free-tier limits are low and models sometimes return "high demand" errors, so ca
 python src/variants.py   # re-score with totals computed in code (no API calls)
 python -m pytest -q       # generator, scorer, end-to-end mock run, and dashboard (needs dashboard/requirements.txt; skipped otherwise)
 ```
+
+## Second model: a local model through Ollama
+
+[Ollama](https://ollama.com) runs open models on your own computer, so the comparison costs nothing: no API key, no per-call charges. The local model gets the same 25 claims, the same prompts, temperature 0 and JSON output. The only setting that differs is a larger context window (8,192 tokens), because Ollama's default is small enough to silently cut off the audit prompt.
+
+**Setup (one time):**
+
+1. **Install Ollama.**
+   - Windows: download and run the installer from [ollama.com/download/windows](https://ollama.com/download/windows). Ollama then runs in the background (it has a tray icon).
+   - macOS: download the app from [ollama.com/download/mac](https://ollama.com/download/mac) and open it.
+   - Linux: `curl -fsSL https://ollama.com/install.sh | sh`
+2. **Download a model** (about 4.7 GB for the default):
+   ```bash
+   ollama pull qwen2.5:7b
+   ```
+   It needs about 8 GB of free RAM. With less, use `llama3.2:3b` (about 2 GB). It's faster, but expect lower accuracy.
+3. **Check that it works:**
+   ```bash
+   ollama list                       # the model should be listed
+   python src/run_eval.py --provider ollama --list-models
+   ```
+
+**Run it:**
+
+```bash
+python src/run_eval.py --provider ollama --limit 3   # quick check on 3 claims
+python src/run_eval.py --provider ollama             # all 25 claims, default model qwen2.5:7b
+python src/run_eval.py --provider ollama --model llama3.2:3b
+```
+
+Results go to `results/ollama-<model>/` (`results.csv`, `SUMMARY.md`, `comparison.png` and every raw response). After each run, `src/compare_models.py` refreshes the **Model comparison** section of `results/SUMMARY.md` with a column per model, and the dashboard gains a model picker. You can also run `python src/compare_models.py` on its own.
+
+**How long it takes:** on a laptop CPU, a 7B model can take a minute or more per call, so a full run (50 calls) can take an hour or two. A GPU makes it much faster. Every response is cached, so you can stop with Ctrl+C and rerun the same command to resume.
+
+**Troubleshooting:**
+- *"Can't reach Ollama"*: open the Ollama app, or run `ollama serve`. If Ollama runs on another machine or port, set `OLLAMA_HOST`, for example `OLLAMA_HOST=http://192.168.1.20:11434`.
+- *"Ollama doesn't have the model"*: run the `ollama pull` command in the error message.
+- *"Ollama took longer than 900s"*: the machine is too slow for that model. Try `llama3.2:3b`.
+
+Without Ollama installed, the tests still cover this path: `tests/test_ollama.py` runs the full pipeline against a simulated Ollama server, so CI checks the Ollama code on every push.
 
 ## Dashboard
 
@@ -126,21 +168,31 @@ docker run --rm -e GEMINI_API_KEY=your_key \
 
 Arguments after the image name go straight to `src/run_eval.py` (`--limit 3`, `--model <id>` and so on).
 
+To use Ollama from inside the container, point it at Ollama on your machine:
+
+```bash
+docker run --rm -e OLLAMA_HOST=http://host.docker.internal:11434 \
+  -v "$(pwd)/results:/app/results" llm-two-pass-eval --provider ollama
+```
+
+On Linux, also add `--add-host=host.docker.internal:host-gateway`.
+
 ## Continuous integration
 
 `.github/workflows/tests.yml` runs on every push and pull request:
-- **pytest** on Python 3.11 and 3.12: the generator, the scorer, an end-to-end mock run, and the dashboard (its numbers and a headless render of the app). No API key needed.
+- **pytest** on Python 3.11 and 3.12: the generator, the scorer, an end-to-end mock run, the Ollama client and a full run against a simulated Ollama server, the model comparison, and the dashboard (its numbers, a headless render of the app, and switching models). No API key or Ollama needed.
 - **Docker:** builds the image and runs the offline eval inside it.
 
 
 ```
 src/generate_claims.py   synthetic claims + exact ground truth
 src/prompts.py           drafter and auditor prompts
-src/llm.py               Gemini REST client (rate limiting, retries) + offline mock
+src/llm.py               Gemini REST client (rate limiting, retries), Ollama client, offline mock
 src/scoring.py           compares a report to the ground truth
 src/run_eval.py          runs both conditions with caching and resume
 src/report.py            SUMMARY.md and comparison chart
 src/variants.py          re-scores cached responses with totals computed in code
+src/compare_models.py    model-by-model comparison section in SUMMARY.md
 dashboard/app.py         Streamlit dashboard
 dashboard/data.py        dashboard data loading and summaries (tested)
 tests/                   pytest suite
@@ -151,7 +203,7 @@ Dockerfile               runs the eval in a container
 ## Limitations
 
 - **Synthetic data.** Real estimates are messier: scanned PDFs, inconsistent codes, notes in the margins. These results are a clean baseline, not a production guarantee.
-- **One model family per run.** Run with `--model` against other models before generalizing.
+- **One measured model so far.** Only Gemini has been run on these claims. The Ollama path is built and tested but not yet run with a real local model, so don't generalize beyond Gemini until it has been.
 - **The auditor sees the draft.** It can anchor on the draft's mistakes. A blind second pass followed by a comparison is a variant worth testing.
 - **25 claims** is enough to see large effects, not small ones.
 

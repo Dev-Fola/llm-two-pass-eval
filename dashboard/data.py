@@ -8,9 +8,9 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-RESULTS_CSV = ROOT / "results" / "results.csv"
+RESULTS_DIR = ROOT / "results"
+RESULTS_CSV = RESULTS_DIR / "results.csv"
 CLAIMS_JSON = ROOT / "data" / "claims.json"
-RAW_DIR = ROOT / "results" / "raw"
 
 MODES = {"single_pass": "Single pass", "two_pass": "Two pass"}
 RAW_FILE = {"single_pass": "draft", "two_pass": "audit"}
@@ -23,6 +23,23 @@ OUTCOMES = {
     (True, False): "Broken by the audit",
     (False, False): "Wrong both ways",
 }
+
+
+def safe_name(model: str) -> str:
+    return "".join(c if c.isalnum() or c in "-._" else "-" for c in model)
+
+
+def list_runs(results_dir: Path = RESULTS_DIR) -> dict[str, Path]:
+    """Every model that has results: the Gemini run in results/, local models in results/ollama-*/."""
+    runs = {}
+    dirs = [results_dir] + sorted(results_dir.glob("ollama-*"))
+    for d in dirs:
+        f = d / "results.csv"
+        if f.exists():
+            model = pd.read_csv(f, usecols=["model"])["model"].iloc[0]
+            where = "local, Ollama" if d.name.startswith("ollama-") else "Gemini free tier"
+            runs[f"{model} ({where})"] = d
+    return runs
 
 
 def load_results(path: Path = RESULTS_CSV) -> pd.DataFrame:
@@ -69,13 +86,14 @@ def per_claim(df: pd.DataFrame) -> pd.DataFrame:
     return wide
 
 
-def code_total_variant(df: pd.DataFrame) -> pd.DataFrame | None:
+def code_total_variant(df: pd.DataFrame, run_dir: Path = RESULTS_DIR) -> pd.DataFrame | None:
     """Re-score cached responses with the claim total added up in code (same as src/variants.py).
 
     Returns one row per claim and mode with a `perfect_code_total` column, or None when the
     raw responses or claims file aren't available.
     """
-    if not (CLAIMS_JSON.exists() and RAW_DIR.exists()):
+    raw_dir = run_dir / "raw"
+    if not (CLAIMS_JSON.exists() and raw_dir.exists()):
         return None
     sys.path.insert(0, str(ROOT / "src"))
     from scoring import parse_report, score  # noqa: E402
@@ -83,7 +101,7 @@ def code_total_variant(df: pd.DataFrame) -> pd.DataFrame | None:
     claims = {c["claim_id"]: c for c in json.loads(CLAIMS_JSON.read_text())}
     out = []
     for _, r in df.iterrows():
-        f = RAW_DIR / r["model"] / f"{r['claim_id']}.{RAW_FILE[r['mode']]}.json"
+        f = raw_dir / safe_name(r["model"]) / f"{r['claim_id']}.{RAW_FILE[r['mode']]}.json"
         claim = claims.get(r["claim_id"])
         if not (f.exists() and claim):
             return None
@@ -97,6 +115,6 @@ def code_total_variant(df: pd.DataFrame) -> pd.DataFrame | None:
     return pd.DataFrame(out)
 
 
-def raw_report(model: str, claim_id: str, mode: str) -> str | None:
-    f = RAW_DIR / model / f"{claim_id}.{RAW_FILE[mode]}.json"
+def raw_report(model: str, claim_id: str, mode: str, run_dir: Path = RESULTS_DIR) -> str | None:
+    f = run_dir / "raw" / safe_name(model) / f"{claim_id}.{RAW_FILE[mode]}.json"
     return json.loads(f.read_text())["text"] if f.exists() else None

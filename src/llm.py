@@ -1,4 +1,4 @@
-"""Minimal LLM clients: Gemini over REST, plus a deterministic mock for tests."""
+"""Minimal LLM clients: Gemini over REST, a local model through Ollama, and a deterministic mock for tests."""
 from __future__ import annotations
 
 import json
@@ -9,6 +9,8 @@ import time
 import requests
 
 GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta"
+OLLAMA_DEFAULT_HOST = "http://localhost:11434"
+OLLAMA_DEFAULT_MODEL = "qwen2.5:7b"
 
 
 class LLMError(RuntimeError):
@@ -75,6 +77,73 @@ class GeminiClient:
                 "model": self.model,
             }
         raise LLMError(f"Gave up after {self.max_retries} retries (rate limited or server errors).")
+
+
+class OllamaClient:
+    """Calls a model running locally in Ollama (https://ollama.com). Free: no API key, no per-call cost.
+
+    Uses the same settings as the Gemini run: temperature 0 and JSON output. The context window is
+    raised to 8,192 tokens because Ollama's default is small enough to silently cut off the audit
+    prompt, which includes the whole draft.
+    """
+
+    def __init__(self, model: str | None = None, host: str | None = None,
+                 num_ctx: int = 8192, timeout: float = 900.0):
+        self.model = model or os.environ.get("OLLAMA_MODEL", OLLAMA_DEFAULT_MODEL)
+        self.host = (host or os.environ.get("OLLAMA_HOST") or OLLAMA_DEFAULT_HOST).rstrip("/")
+        if not self.host.startswith("http"):
+            self.host = "http://" + self.host
+        self.num_ctx = num_ctx
+        self.timeout = timeout  # local models on a CPU can take minutes per call
+
+    def _request(self, method: str, path: str, **kw):
+        try:
+            r = requests.request(method, f"{self.host}{path}", timeout=kw.pop("timeout", 30), **kw)
+        except requests.ConnectionError as e:
+            raise LLMError(f"Can't reach Ollama at {self.host}. Is it running? Start the Ollama app "
+                           "(or run `ollama serve`) and try again.") from e
+        except requests.Timeout as e:
+            raise LLMError(f"Ollama took longer than {self.timeout:.0f}s to answer. A smaller model "
+                           "(for example llama3.2:3b) will be faster on this machine.") from e
+        return r
+
+    def list_models(self) -> list[str]:
+        r = self._request("GET", "/api/tags")
+        r.raise_for_status()
+        return [m["name"] for m in r.json().get("models", [])]
+
+    def generate(self, prompt: str) -> dict:
+        body = {
+            "model": self.model,
+            "messages": [{"role": "user", "content": prompt}],
+            "stream": False,
+            "format": "json",
+            "options": {"temperature": 0, "seed": 0, "num_ctx": self.num_ctx},
+        }
+        start = time.time()
+        print(f"  calling {self.model} on Ollama...", flush=True)
+        r = self._request("POST", "/api/chat", json=body, timeout=self.timeout)
+        if r.status_code == 404:
+            raise LLMError(f"Ollama doesn't have the model '{self.model}'. Download it with: "
+                           f"ollama pull {self.model}")
+        if r.status_code != 200:
+            raise LLMError(f"Ollama returned {r.status_code}: {r.text[:300]}")
+        data = r.json()
+        try:
+            text = data["message"]["content"]
+        except (KeyError, TypeError) as e:
+            raise LLMError(f"Unexpected response shape: {str(data)[:300]}") from e
+        prompt_tokens = data.get("prompt_eval_count", 0)
+        if prompt_tokens and prompt_tokens >= self.num_ctx:
+            raise LLMError(f"The prompt filled the whole {self.num_ctx}-token context window, so Ollama "
+                           "may have cut it off. Re-run with a larger --num-ctx.")
+        return {
+            "text": text,
+            "latency_s": round(time.time() - start, 2),
+            "input_tokens": prompt_tokens,
+            "output_tokens": data.get("eval_count", 0),
+            "model": self.model,
+        }
 
 
 class MockClient:

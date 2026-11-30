@@ -4,12 +4,14 @@ Run locally:  streamlit run dashboard/app.py
 """
 from __future__ import annotations
 
+from pathlib import Path
+
 import altair as alt
 import pandas as pd
 import streamlit as st
 
-from data import (MODES, OUTCOMES, code_total_variant, load_results, per_claim, raw_report,
-                  summarize)
+from data import (MODES, OUTCOMES, code_total_variant, list_runs, load_results, per_claim,
+                  raw_report, summarize)
 
 st.set_page_config(page_title="Two-pass LLM eval", layout="wide")
 
@@ -19,20 +21,29 @@ COLORS = alt.Scale(domain=list(MODES.values()), range=["#9aa5b1", "#2f6fdb"])
 
 
 @st.cache_data
-def load():
-    df = load_results()
-    variant = code_total_variant(df)
+def load(run_dir: str):
+    run = Path(run_dir)
+    df = load_results(run / "results.csv")
+    variant = code_total_variant(df, run)
     if variant is not None:
         df = df.merge(variant, on=["claim_id", "mode"], how="left")
     return df
 
 
-df = load()
+runs = list_runs()
+with st.sidebar:
+    st.header("Model")
+    run_label = st.selectbox("Results to show", list(runs), label_visibility="collapsed")
+    if len(runs) == 1:
+        st.caption("A local model run through Ollama will appear here once it's been run. "
+                   "The comparison across models is in results/SUMMARY.md.")
+run_dir = runs[run_label]
+df = load(str(run_dir))
 model = df["model"].iloc[0]
 claims_all = per_claim(df)
 
 st.title("Does a second AI pass catch the first one's mistakes?")
-st.caption(f"Model `{model}` · {df['claim_id'].nunique()} synthetic insurance claims with planted "
+st.caption(f"Model `{model}` ({run_label.split('(')[-1].rstrip(')')}) · {df['claim_id'].nunique()} synthetic insurance claims with planted "
            "discrepancies · the two-pass condition audits the same draft, so differences come "
            "from the audit step alone. All data is fictional.")
 
@@ -131,7 +142,7 @@ for col, (mode, label) in zip(cols, MODES.items()):
                  f"{r['amount_correct']} line differences correct, "
                  f"claim total {'correct' if r['total_correct'] else 'wrong'}, "
                  f"{r['hallucinated']} invented items, {r['tokens']:,} tokens.")
-        text = raw_report(model, pick, mode)
+        text = raw_report(model, pick, mode, run_dir)
         if text:
             with st.expander("Model's raw report"):
                 st.code(text, language="json")
