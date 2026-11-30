@@ -1,0 +1,7 @@
+{
+  "text": "{\n  \"discrepancies\": [\n    {\n      \"code\": \"CAB-DTC\",\n      \"type\": \"adjuster_only\",\n      \"contractor_amount\": 658.3,\n      \"adjuster_amount\": 0,\n      \"difference\": 658.3\n    },\n    {\n      \"code\": \"PNT-TRM\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 564.17,\n      \"adjuster_amount\": 288.71,\n      \"difference\": 275.46\n    },\n    {\n      \"code\": \"FLR-RMV\",\n      \"type\": \"adjuster_only\",\n      \"contractor_amount\": 121.4,\n      \"adjuster_amount\": 0,\n      \"difference\": 121.4\n    },\n    {\n      \"code\": \"DRY-RMV\",\n      \"type\": \"adjuster_only\",\n      \"contractor_amount\": 249.31,\n      \"adjuster_amount\": 0,\n      \"difference\": 249.31\n    },\n    {\n      \"code\": \"FLR-LVP\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 5217.18,\n      \"adjuster_amount\": 3898.32,\n      \"difference\": 1318.86\n    }\n  ],\n  \"total_difference\": 2623.33\n}",
+  "latency_s": 16.4,
+  "input_tokens": 1603,
+  "output_tokens": 373,
+  "model": "gemini-3.1-flash-lite"
+}

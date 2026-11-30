@@ -1,0 +1,7 @@
+{
+  "text": "{\n  \"discrepancies\": [\n    {\n      \"code\": \"DRY-TXT\",\n      \"type\": \"missing (in contractor estimate only)\",\n      \"contractor_amount\": 231.9,\n      \"adjuster_amount\": 0,\n      \"difference\": 231.9\n    },\n    {\n      \"code\": \"INS-RMV\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 219.3576,\n      \"adjuster_amount\": 114.0468,\n      \"difference\": 105.3108\n    }\n  ],\n  \"total_difference\": 337.2108\n}",
+  "latency_s": 1.82,
+  "input_tokens": 1321,
+  "output_tokens": 173,
+  "model": "gemini-3.1-flash-lite"
+}

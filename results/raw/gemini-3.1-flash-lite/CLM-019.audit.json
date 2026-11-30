@@ -1,0 +1,7 @@
+{
+  "text": "{\n  \"discrepancies\": [\n    {\n      \"code\": \"DRY-RMV\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 614.5751,\n      \"adjuster_amount\": 392.3041,\n      \"difference\": 222.271\n    },\n    {\n      \"code\": \"WTR-DHU\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 1655.28,\n      \"adjuster_amount\": 1195.48,\n      \"difference\": 459.8\n    },\n    {\n      \"code\": \"WTR-ANT\",\n      \"type\": \"missing (in contractor estimate only)\",\n      \"contractor_amount\": 169.9335,\n      \"adjuster_amount\": 0,\n      \"difference\": 169.9335\n    },\n    {\n      \"code\": \"CLN-FIN\",\n      \"type\": \"missing (in contractor estimate only)\",\n      \"contractor_amount\": 136.0742,\n      \"adjuster_amount\": 0,\n      \"difference\": 136.0742\n    }\n  ],\n  \"total_difference\": 988.0787\n}",
+  "latency_s": 2.55,
+  "input_tokens": 1563,
+  "output_tokens": 322,
+  "model": "gemini-3.1-flash-lite"
+}

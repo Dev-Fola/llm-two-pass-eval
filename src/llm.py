@@ -1,0 +1,117 @@
+"""Minimal LLM clients: Gemini over REST, plus a deterministic mock for tests."""
+from __future__ import annotations
+
+import json
+import os
+import random
+import time
+
+import requests
+
+GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta"
+
+
+class LLMError(RuntimeError):
+    pass
+
+
+class GeminiClient:
+    """Calls the Gemini API generateContent endpoint. Works on the free tier."""
+
+    def __init__(self, api_key: str | None = None, model: str | None = None,
+                 min_interval: float = 6.0, max_retries: int = 6):
+        self.api_key = api_key or os.environ.get("GEMINI_API_KEY")
+        if not self.api_key:
+            raise LLMError("GEMINI_API_KEY is not set. Copy .env.example to .env and add your key.")
+        self.model = model or os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite")
+        self.min_interval = min_interval  # seconds between calls, to respect free-tier limits
+        self.max_retries = max_retries
+        self._last_call = 0.0
+
+    def _headers(self) -> dict:
+        return {"x-goog-api-key": self.api_key, "Content-Type": "application/json"}
+
+    def list_models(self) -> list[str]:
+        r = requests.get(f"{GEMINI_BASE}/models", headers=self._headers(), timeout=30)
+        r.raise_for_status()
+        return [m["name"].removeprefix("models/") for m in r.json().get("models", [])
+                if "generateContent" in m.get("supportedGenerationMethods", [])]
+
+    def generate(self, prompt: str) -> dict:
+        body = {
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0, "responseMimeType": "application/json"},
+        }
+        url = f"{GEMINI_BASE}/models/{self.model}:generateContent"
+        delay = 10.0
+        for attempt in range(self.max_retries):
+            wait = self.min_interval - (time.time() - self._last_call)
+            if wait > 0:
+                time.sleep(wait)
+            start = time.time()
+            print(f"  calling {self.model}...", flush=True)
+            r = requests.post(url, headers=self._headers(), json=body, timeout=180)
+            self._last_call = time.time()
+            if r.status_code in (429, 500, 503):
+                reason = "rate limit or quota reached" if r.status_code == 429 else "Gemini server busy"
+                print(f"  {reason} (HTTP {r.status_code}); waiting {delay:.0f}s, retry {attempt + 1}/{self.max_retries}"
+                      f"\n  detail: {r.text[:200].strip()}", flush=True)
+                time.sleep(delay)
+                delay = min(delay * 2, 120)
+                continue
+            if r.status_code != 200:
+                raise LLMError(f"Gemini returned {r.status_code}: {r.text[:300]}")
+            data = r.json()
+            try:
+                text = "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
+            except (KeyError, IndexError) as e:
+                raise LLMError(f"Unexpected response shape: {str(data)[:300]}") from e
+            usage = data.get("usageMetadata", {})
+            return {
+                "text": text,
+                "latency_s": round(time.time() - start, 2),
+                "input_tokens": usage.get("promptTokenCount", 0),
+                "output_tokens": usage.get("candidatesTokenCount", 0),
+                "model": self.model,
+            }
+        raise LLMError(f"Gave up after {self.max_retries} retries (rate limited or server errors).")
+
+
+class MockClient:
+    """Deterministic stand-in for tests and dry runs. No network, no cost.
+
+    The 'drafter' copies the ground truth but injects typical LLM mistakes
+    (a missed item, an arithmetic slip, a hallucinated item). The 'auditor'
+    fixes most of them. This exercises the pipeline and scoring end to end;
+    it says nothing about real model quality.
+    """
+
+    model = "mock"
+
+    def __init__(self, claims_by_id: dict, seed: int = 7):
+        self.claims = claims_by_id
+        self.rng = random.Random(seed)
+
+    def generate(self, prompt: str) -> dict:
+        claim_id = next(cid for cid in self.claims if self._mentions(prompt, cid))
+        truth = json.loads(json.dumps(self.claims[claim_id]["ground_truth"]))
+        is_audit = "DRAFT" in prompt
+        error_rate = 0.15 if is_audit else 0.6
+        d = truth["discrepancies"]
+        if d and self.rng.random() < error_rate:
+            d.pop(self.rng.randrange(len(d)))
+        if d and self.rng.random() < error_rate:
+            d[0]["difference"] = round(d[0]["difference"] * 1.1, 2)
+        if self.rng.random() < error_rate / 2:
+            d.append({"code": "FAKE-ITM", "type": "missing", "contractor_amount": 100.0,
+                      "adjuster_amount": 0.0, "difference": 100.0})
+        truth["total_difference"] = round(sum(x["difference"] for x in d), 2)
+        if self.rng.random() < error_rate / 2:
+            truth["total_difference"] = round(truth["total_difference"] + 50, 2)
+        return {"text": json.dumps(truth), "latency_s": 0.0, "input_tokens": len(prompt) // 4,
+                "output_tokens": 200, "model": "mock"}
+
+    def _mentions(self, prompt: str, claim_id: str) -> bool:
+        # The mock identifies the claim by its first contractor line, which is unique per claim.
+        first = self.claims[claim_id]["contractor_estimate"][0]
+        return f"{first['code']} | {first['description']} | {first['unit']} | {first['qty']} |" in prompt

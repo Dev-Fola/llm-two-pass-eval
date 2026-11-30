@@ -1,0 +1,7 @@
+{
+  "text": "{\n  \"discrepancies\": [\n    {\n      \"code\": \"PNT-WAL\",\n      \"type\": \"missing (in contractor estimate only)\",\n      \"contractor_amount\": 2178.44,\n      \"adjuster_amount\": 0,\n      \"difference\": 2178.44\n    },\n    {\n      \"code\": \"CAB-DTC\",\n      \"type\": \"price\",\n      \"contractor_amount\": 1223.65,\n      \"adjuster_amount\": 981.80,\n      \"difference\": 241.85\n    },\n    {\n      \"code\": \"DOR-CAS\",\n      \"type\": \"missing (in contractor estimate only)\",\n      \"contractor_amount\": 149.49,\n      \"adjuster_amount\": 0,\n      \"difference\": 149.49\n    },\n    {\n      \"code\": \"WTR-MON\",\n      \"type\": \"price\",\n      \"contractor_amount\": 304.52,\n      \"adjuster_amount\": 219.00,\n      \"difference\": 85.52\n    },\n    {\n      \"code\": \"INS-RMV\",\n      \"type\": \"missing (in contractor estimate only)\",\n      \"contractor_amount\": 247.66,\n      \"adjuster_amount\": 0,\n      \"difference\": 247.66\n    }\n  ],\n  \"total_difference\": 2902.96\n}",
+  "latency_s": 2.34,
+  "input_tokens": 1146,
+  "output_tokens": 377,
+  "model": "gemini-3.1-flash-lite"
+}

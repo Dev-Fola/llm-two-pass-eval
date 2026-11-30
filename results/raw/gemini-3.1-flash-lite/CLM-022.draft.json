@@ -1,0 +1,7 @@
+{
+  "text": "{\n  \"discrepancies\": [\n    {\n      \"code\": \"CAB-DTC\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 829.23,\n      \"adjuster_amount\": 580.39,\n      \"difference\": 248.84\n    },\n    {\n      \"code\": \"DRY-INS\",\n      \"type\": \"adjuster_only\",\n      \"contractor_amount\": 835.34,\n      \"adjuster_amount\": 0,\n      \"difference\": 835.34\n    },\n    {\n      \"code\": \"ELC-OUT\",\n      \"type\": \"adjuster_only\",\n      \"contractor_amount\": 282.4,\n      \"adjuster_amount\": 0,\n      \"difference\": 282.4\n    }\n  ],\n  \"total_difference\": 1366.58\n}",
+  "latency_s": 2.26,
+  "input_tokens": 1105,
+  "output_tokens": 231,
+  "model": "gemini-3.1-flash-lite"
+}

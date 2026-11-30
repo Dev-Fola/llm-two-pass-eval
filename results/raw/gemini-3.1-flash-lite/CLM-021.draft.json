@@ -1,0 +1,7 @@
+{
+  "text": "{\n  \"discrepancies\": [\n    {\n      \"code\": \"ELC-OUT\",\n      \"type\": \"adjuster_only\",\n      \"contractor_amount\": 270.98,\n      \"adjuster_amount\": 0,\n      \"difference\": 270.98\n    },\n    {\n      \"code\": \"DRY-INS\",\n      \"type\": \"adjuster_only\",\n      \"contractor_amount\": 1668.16,\n      \"adjuster_amount\": 0,\n      \"difference\": 1668.16\n    },\n    {\n      \"code\": \"PNT-WAL\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 1703.44,\n      \"adjuster_amount\": 1326.05,\n      \"difference\": 377.39\n    },\n    {\n      \"code\": \"DRY-TXT\",\n      \"type\": \"price\",\n      \"contractor_amount\": 546.33,\n      \"adjuster_amount\": 471.83,\n      \"difference\": 74.5\n    },\n    {\n      \"code\": \"WTR-AMV\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 852.12,\n      \"adjuster_amount\": 725.88,\n      \"difference\": 126.24\n    },\n    {\n      \"code\": \"INS-RMV\",\n      \"type\": \"adjuster_only\",\n      \"contractor_amount\": 55.58,\n      \"adjuster_amount\": 0,\n      \"difference\": 55.58\n    },\n    {\n      \"code\": \"WTR-EXT\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 581.26,\n      \"adjuster_amount\": 328.74,\n      \"difference\": 252.52\n    }\n  ],\n  \"total_difference\": 2825.37\n}",
+  "latency_s": 20.33,
+  "input_tokens": 1131,
+  "output_tokens": 508,
+  "model": "gemini-3.1-flash-lite"
+}

@@ -1,0 +1,7 @@
+{
+  "text": "{\n  \"discrepancies\": [\n    {\n      \"code\": \"FLR-RMV\",\n      \"type\": \"price\",\n      \"contractor_amount\": 104.68,\n      \"adjuster_amount\": 86.96,\n      \"difference\": 17.72\n    },\n    {\n      \"code\": \"CTN-MSK\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 134.4,\n      \"adjuster_amount\": 98.75,\n      \"difference\": 35.65\n    },\n    {\n      \"code\": \"DRY-INS\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 1180.49,\n      \"adjuster_amount\": 582.25,\n      \"difference\": 598.24\n    },\n    {\n      \"code\": \"EQP-DEC\",\n      \"type\": \"adjuster_only\",\n      \"contractor_amount\": 0,\n      \"adjuster_amount\": 44.63,\n      \"difference\": -44.63\n    },\n    {\n      \"code\": \"DOR-CAS\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 117.95,\n      \"adjuster_amount\": 79.46,\n      \"difference\": 38.49\n    }\n  ],\n  \"total_difference\": 645.47\n}",
+  "latency_s": 8.59,
+  "input_tokens": 1179,
+  "output_tokens": 366,
+  "model": "gemini-3.1-flash-lite"
+}

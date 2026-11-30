@@ -1,0 +1,7 @@
+{
+  "text": "{\n  \"discrepancies\": [\n    {\n      \"code\": \"FLR-RMV\",\n      \"type\": \"price\",\n      \"contractor_amount\": 104.676,\n      \"adjuster_amount\": 86.9616,\n      \"difference\": 17.7144\n    },\n    {\n      \"code\": \"CTN-MSK\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 134.4036,\n      \"adjuster_amount\": 98.7474,\n      \"difference\": 35.6562\n    },\n    {\n      \"code\": \"DRY-INS\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 1180.494,\n      \"adjuster_amount\": 582.246,\n      \"difference\": 598.248\n    },\n    {\n      \"code\": \"EQP-DEC\",\n      \"type\": \"adjuster_only\",\n      \"contractor_amount\": 0,\n      \"adjuster_amount\": 44.63,\n      \"difference\": -44.63\n    },\n    {\n      \"code\": \"DOR-CAS\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 117.9538,\n      \"adjuster_amount\": 79.4555,\n      \"difference\": 38.4983\n    },\n    {\n      \"code\": \"BSB-INS\",\n      \"type\": \"missing (in contractor estimate only)\",\n      \"contractor_amount\": 632.2158,\n      \"adjuster_amount\": 0,\n      \"difference\": 632.2158\n    }\n  ],\n  \"total_difference\": 1277.7027\n}",
+  "latency_s": 13.51,
+  "input_tokens": 1571,
+  "output_tokens": 463,
+  "model": "gemini-3.1-flash-lite"
+}

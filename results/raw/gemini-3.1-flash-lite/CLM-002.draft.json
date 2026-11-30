@@ -1,0 +1,7 @@
+{
+  "text": "{\n  \"discrepancies\": [\n    {\n      \"code\": \"PNT-WAL\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 3021.21,\n      \"adjuster_amount\": 2335.99,\n      \"difference\": 685.22\n    },\n    {\n      \"code\": \"CTN-MSK\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 234.62,\n      \"adjuster_amount\": 154.38,\n      \"difference\": 80.24\n    },\n    {\n      \"code\": \"SUP-FEE\",\n      \"type\": \"adjuster_only\",\n      \"contractor_amount\": 0,\n      \"adjuster_amount\": 291.04,\n      \"difference\": -291.04\n    },\n    {\n      \"code\": \"DOR-CAS\",\n      \"type\": \"price\",\n      \"contractor_amount\": 190.41,\n      \"adjuster_amount\": 140.54,\n      \"difference\": 49.87\n    },\n    {\n      \"code\": \"FLR-UND\",\n      \"type\": \"missing (in contractor estimate only)\",\n      \"contractor_amount\": 1256.61,\n      \"adjuster_amount\": 0,\n      \"difference\": 1256.61\n    },\n    {\n      \"code\": \"INS-BAT\",\n      \"type\": \"missing (in contractor estimate only)\",\n      \"contractor_amount\": 408.5,\n      \"adjuster_amount\": 0,\n      \"difference\": 408.5\n    },\n    {\n      \"code\": \"DRY-TXT\",\n      \"type\": \"missing (in contractor estimate only)\",\n      \"contractor_amount\": 375.42,\n      \"adjuster_amount\": 0,\n      \"difference\": 375.42\n    }\n  ],\n  \"total_difference\": 2564.82\n}",
+  "latency_s": 2.51,
+  "input_tokens": 1143,
+  "output_tokens": 511,
+  "model": "gemini-3.1-flash-lite"
+}

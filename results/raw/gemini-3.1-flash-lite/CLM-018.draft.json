@@ -1,0 +1,7 @@
+{
+  "text": "{\n  \"discrepancies\": [\n    {\n      \"code\": \"WTR-AMV\",\n      \"type\": \"missing (in contractor estimate only)\",\n      \"contractor_amount\": 1248.12,\n      \"adjuster_amount\": 0,\n      \"difference\": 1248.12\n    },\n    {\n      \"code\": \"CAB-DTC\",\n      \"type\": \"price\",\n      \"contractor_amount\": 944.72,\n      \"adjuster_amount\": 686.1,\n      \"difference\": 258.62\n    },\n    {\n      \"code\": \"INS-BAT\",\n      \"type\": \"missing (in contractor estimate only)\",\n      \"contractor_amount\": 271.12,\n      \"adjuster_amount\": 0,\n      \"difference\": 271.12\n    },\n    {\n      \"code\": \"WTR-EXT\",\n      \"type\": \"missing (in contractor estimate only)\",\n      \"contractor_amount\": 2160.92,\n      \"adjuster_amount\": 0,\n      \"difference\": 2160.92\n    },\n    {\n      \"code\": \"WTR-DHU\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 446.28,\n      \"adjuster_amount\": 223.14,\n      \"difference\": 223.14\n    },\n    {\n      \"code\": \"SUP-FEE\",\n      \"type\": \"adjuster_only (in adjuster estimate only)\",\n      \"contractor_amount\": 0,\n      \"adjuster_amount\": 63.87,\n      \"difference\": -63.87\n    },\n    {\n      \"code\": \"FLR-UND\",\n      \"type\": \"price\",\n      \"contractor_amount\": 666.05,\n      \"adjuster_amount\": 508.12,\n      \"difference\": 157.93\n    }\n  ],\n  \"total_difference\": 4255.98\n}",
+  "latency_s": 1.63,
+  "input_tokens": 1160,
+  "output_tokens": 518,
+  "model": "gemini-3.1-flash-lite"
+}

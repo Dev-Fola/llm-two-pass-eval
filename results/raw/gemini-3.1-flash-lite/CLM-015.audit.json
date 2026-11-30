@@ -1,0 +1,7 @@
+{
+  "text": "{\n  \"discrepancies\": [\n    {\n      \"code\": \"CON-MOV\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 252.3,\n      \"adjuster_amount\": 100.92,\n      \"difference\": 151.38\n    },\n    {\n      \"code\": \"INS-BAT\",\n      \"type\": \"price\",\n      \"contractor_amount\": 325.525,\n      \"adjuster_amount\": 283.8578,\n      \"difference\": 41.6672\n    },\n    {\n      \"code\": \"CTN-MSK\",\n      \"type\": \"price\",\n      \"contractor_amount\": 190.175,\n      \"adjuster_amount\": 161.2684,\n      \"difference\": 28.9066\n    },\n    {\n      \"code\": \"BSB-RMV\",\n      \"type\": \"missing (in contractor estimate only)\",\n      \"contractor_amount\": 249.509,\n      \"adjuster_amount\": 0,\n      \"difference\": 249.509\n    }\n  ],\n  \"total_difference\": 471.4628\n}",
+  "latency_s": 39.59,
+  "input_tokens": 1801,
+  "output_tokens": 316,
+  "model": "gemini-3.1-flash-lite"
+}

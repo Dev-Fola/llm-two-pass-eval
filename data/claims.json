@@ -1,0 +1,6980 @@
+[
+  {
+    "claim_id": "CLM-001",
+    "contractor_estimate": [
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 268.83,
+        "unit_price": 0.59
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 334.03,
+        "unit_price": 1.17
+      },
+      {
+        "code": "ELC-OUT",
+        "description": "Detach and reset outlets",
+        "unit": "EA",
+        "qty": 19,
+        "unit_price": 20.79
+      },
+      {
+        "code": "CLN-FIN",
+        "description": "Final cleaning, construction",
+        "unit": "SF",
+        "qty": 657.38,
+        "unit_price": 0.22
+      },
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 1767.86,
+        "unit_price": 0.44
+      },
+      {
+        "code": "DRY-TXT",
+        "description": "Texture drywall, light orange peel",
+        "unit": "SF",
+        "qty": 748.01,
+        "unit_price": 0.95
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 15.24,
+        "unit_price": 39.83
+      },
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 507.41,
+        "unit_price": 6.18
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 145.16,
+        "unit_price": 0.88
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 1070.3,
+        "unit_price": 0.7
+      },
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 756.29,
+        "unit_price": 0.61
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 301.69,
+        "unit_price": 1.45
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 161.33,
+        "unit_price": 0.97
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 4,
+        "unit_price": 234.38
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 880.71,
+        "unit_price": 1.29
+      }
+    ],
+    "adjuster_estimate": [
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 132.0,
+        "unit_price": 0.59
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 1070.3,
+        "unit_price": 0.7
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 233.46,
+        "unit_price": 1.17
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 145.16,
+        "unit_price": 0.88
+      },
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 1767.86,
+        "unit_price": 0.44
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 15.24,
+        "unit_price": 39.83
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 161.33,
+        "unit_price": 0.77
+      },
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 507.41,
+        "unit_price": 6.18
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 301.69,
+        "unit_price": 1.45
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 880.71,
+        "unit_price": 0.96
+      },
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 482.53,
+        "unit_price": 0.61
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 4,
+        "unit_price": 234.38
+      }
+    ],
+    "ground_truth": {
+      "discrepancies": [
+        {
+          "code": "BSB-RMV",
+          "type": "quantity",
+          "contractor_amount": 158.61,
+          "adjuster_amount": 77.88,
+          "difference": 80.73
+        },
+        {
+          "code": "CLN-FIN",
+          "type": "missing",
+          "contractor_amount": 144.62,
+          "adjuster_amount": 0.0,
+          "difference": 144.62
+        },
+        {
+          "code": "CTN-MSK",
+          "type": "price",
+          "contractor_amount": 156.49,
+          "adjuster_amount": 124.22,
+          "difference": 32.27
+        },
+        {
+          "code": "DRY-TXT",
+          "type": "missing",
+          "contractor_amount": 710.61,
+          "adjuster_amount": 0.0,
+          "difference": 710.61
+        },
+        {
+          "code": "ELC-OUT",
+          "type": "missing",
+          "contractor_amount": 395.01,
+          "adjuster_amount": 0.0,
+          "difference": 395.01
+        },
+        {
+          "code": "FLR-UND",
+          "type": "quantity",
+          "contractor_amount": 461.34,
+          "adjuster_amount": 294.34,
+          "difference": 167.0
+        },
+        {
+          "code": "INS-BAT",
+          "type": "quantity",
+          "contractor_amount": 390.82,
+          "adjuster_amount": 273.15,
+          "difference": 117.67
+        },
+        {
+          "code": "WTR-EXT",
+          "type": "price",
+          "contractor_amount": 1136.12,
+          "adjuster_amount": 845.48,
+          "difference": 290.64
+        }
+      ],
+      "total_difference": 1938.55
+    }
+  },
+  {
+    "claim_id": "CLM-002",
+    "contractor_estimate": [
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 334.71,
+        "unit_price": 1.59
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 2205.26,
+        "unit_price": 1.37
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 706.65,
+        "unit_price": 1.35
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 5,
+        "unit_price": 78.52
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 5,
+        "unit_price": 68.59
+      },
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 1163.53,
+        "unit_price": 1.08
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 343.28,
+        "unit_price": 1.19
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 63.15,
+        "unit_price": 0.81
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 229.46,
+        "unit_price": 2.94
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 239.41,
+        "unit_price": 0.98
+      },
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 919.03,
+        "unit_price": 0.24
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 1,
+        "unit_price": 201.1
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 15.84,
+        "unit_price": 58.07
+      },
+      {
+        "code": "DRY-TXT",
+        "description": "Texture drywall, light orange peel",
+        "unit": "SF",
+        "qty": 595.9,
+        "unit_price": 0.63
+      },
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 101.08,
+        "unit_price": 0.57
+      },
+      {
+        "code": "ELC-OUT",
+        "description": "Detach and reset outlets",
+        "unit": "EA",
+        "qty": 12,
+        "unit_price": 20.68
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 56.67,
+        "unit_price": 3.36
+      }
+    ],
+    "adjuster_estimate": [
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 5,
+        "unit_price": 68.59
+      },
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 919.03,
+        "unit_price": 0.24
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 1705.1,
+        "unit_price": 1.37
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 5,
+        "unit_price": 78.52
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 229.46,
+        "unit_price": 2.94
+      },
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 101.08,
+        "unit_price": 0.57
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 706.65,
+        "unit_price": 1.35
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 157.53,
+        "unit_price": 0.98
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 1,
+        "unit_price": 201.1
+      },
+      {
+        "code": "SUP-FEE",
+        "description": "Supervision fee",
+        "unit": "HR",
+        "qty": 4,
+        "unit_price": 72.76
+      },
+      {
+        "code": "ELC-OUT",
+        "description": "Detach and reset outlets",
+        "unit": "EA",
+        "qty": 12,
+        "unit_price": 20.68
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 15.84,
+        "unit_price": 58.07
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 63.15,
+        "unit_price": 0.81
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 56.67,
+        "unit_price": 2.48
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 334.71,
+        "unit_price": 1.59
+      }
+    ],
+    "ground_truth": {
+      "discrepancies": [
+        {
+          "code": "CTN-MSK",
+          "type": "quantity",
+          "contractor_amount": 234.62,
+          "adjuster_amount": 154.38,
+          "difference": 80.24
+        },
+        {
+          "code": "DOR-CAS",
+          "type": "price",
+          "contractor_amount": 190.41,
+          "adjuster_amount": 140.54,
+          "difference": 49.87
+        },
+        {
+          "code": "DRY-TXT",
+          "type": "missing",
+          "contractor_amount": 375.42,
+          "adjuster_amount": 0.0,
+          "difference": 375.42
+        },
+        {
+          "code": "FLR-UND",
+          "type": "missing",
+          "contractor_amount": 1256.61,
+          "adjuster_amount": 0.0,
+          "difference": 1256.61
+        },
+        {
+          "code": "INS-BAT",
+          "type": "missing",
+          "contractor_amount": 408.5,
+          "adjuster_amount": 0.0,
+          "difference": 408.5
+        },
+        {
+          "code": "PNT-WAL",
+          "type": "quantity",
+          "contractor_amount": 3021.21,
+          "adjuster_amount": 2335.99,
+          "difference": 685.22
+        },
+        {
+          "code": "SUP-FEE",
+          "type": "adjuster_only",
+          "contractor_amount": 0.0,
+          "adjuster_amount": 291.04,
+          "difference": -291.04
+        }
+      ],
+      "total_difference": 2564.82
+    }
+  },
+  {
+    "claim_id": "CLM-003",
+    "contractor_estimate": [
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 830.64,
+        "unit_price": 1.07
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 71.56,
+        "unit_price": 1.23
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 2,
+        "unit_price": 203.71
+      },
+      {
+        "code": "DRY-RMV",
+        "description": "Remove drywall, wet, up to 2 ft",
+        "unit": "LF",
+        "qty": 189.3,
+        "unit_price": 2.13
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 4,
+        "unit_price": 78.56
+      },
+      {
+        "code": "ELC-OUT",
+        "description": "Detach and reset outlets",
+        "unit": "EA",
+        "qty": 20,
+        "unit_price": 22.95
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 89.58,
+        "unit_price": 1.28
+      },
+      {
+        "code": "DRY-INS",
+        "description": "Install drywall, 1/2 in, hung and taped",
+        "unit": "SF",
+        "qty": 265.08,
+        "unit_price": 2.56
+      },
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 709.66,
+        "unit_price": 6.9
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 190.28,
+        "unit_price": 1.33
+      },
+      {
+        "code": "CLN-FIN",
+        "description": "Final cleaning, construction",
+        "unit": "SF",
+        "qty": 596.98,
+        "unit_price": 0.24
+      },
+      {
+        "code": "DRY-TXT",
+        "description": "Texture drywall, light orange peel",
+        "unit": "SF",
+        "qty": 899.41,
+        "unit_price": 0.88
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 34.41,
+        "unit_price": 3.4
+      },
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 1030.94,
+        "unit_price": 0.33
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 12,
+        "unit_price": 87.12
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 1973.1,
+        "unit_price": 1.36
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 21.26,
+        "unit_price": 43.55
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 1725.88,
+        "unit_price": 1.33
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 279.53,
+        "unit_price": 3.37
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 321.99,
+        "unit_price": 1.04
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 853.92,
+        "unit_price": 0.79
+      }
+    ],
+    "adjuster_estimate": [
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 709.66,
+        "unit_price": 6.9
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 1725.88,
+        "unit_price": 1.33
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 12,
+        "unit_price": 87.12
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 1973.1,
+        "unit_price": 1.36
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 321.99,
+        "unit_price": 1.04
+      },
+      {
+        "code": "DRY-INS",
+        "description": "Install drywall, 1/2 in, hung and taped",
+        "unit": "SF",
+        "qty": 265.08,
+        "unit_price": 2.56
+      },
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 830.64,
+        "unit_price": 1.07
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 190.28,
+        "unit_price": 1.33
+      },
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 1030.94,
+        "unit_price": 0.33
+      },
+      {
+        "code": "DRY-RMV",
+        "description": "Remove drywall, wet, up to 2 ft",
+        "unit": "LF",
+        "qty": 189.3,
+        "unit_price": 2.13
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 853.92,
+        "unit_price": 0.79
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 15.39,
+        "unit_price": 43.55
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 71.56,
+        "unit_price": 1.23
+      },
+      {
+        "code": "DRY-TXT",
+        "description": "Texture drywall, light orange peel",
+        "unit": "SF",
+        "qty": 899.41,
+        "unit_price": 0.88
+      },
+      {
+        "code": "ELC-OUT",
+        "description": "Detach and reset outlets",
+        "unit": "EA",
+        "qty": 20,
+        "unit_price": 22.95
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 34.41,
+        "unit_price": 3.4
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 279.53,
+        "unit_price": 3.37
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 4,
+        "unit_price": 78.56
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 89.58,
+        "unit_price": 1.28
+      }
+    ],
+    "ground_truth": {
+      "discrepancies": [
+        {
+          "code": "CAB-DTC",
+          "type": "quantity",
+          "contractor_amount": 925.87,
+          "adjuster_amount": 670.23,
+          "difference": 255.64
+        },
+        {
+          "code": "CLN-FIN",
+          "type": "missing",
+          "contractor_amount": 143.28,
+          "adjuster_amount": 0.0,
+          "difference": 143.28
+        },
+        {
+          "code": "DMP-HAL",
+          "type": "missing",
+          "contractor_amount": 407.42,
+          "adjuster_amount": 0.0,
+          "difference": 407.42
+        }
+      ],
+      "total_difference": 806.34
+    }
+  },
+  {
+    "claim_id": "CLM-004",
+    "contractor_estimate": [
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 1342.75,
+        "unit_price": 0.25
+      },
+      {
+        "code": "DRY-TXT",
+        "description": "Texture drywall, light orange peel",
+        "unit": "SF",
+        "qty": 435.27,
+        "unit_price": 0.79
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 1150.49,
+        "unit_price": 1.08
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 289.81,
+        "unit_price": 1.28
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 39.95,
+        "unit_price": 3.95
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 3,
+        "unit_price": 196.12
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 23.05,
+        "unit_price": 46.55
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 310.03,
+        "unit_price": 3.41
+      },
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 68.05,
+        "unit_price": 0.83
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 454.03,
+        "unit_price": 0.79
+      },
+      {
+        "code": "ELC-OUT",
+        "description": "Detach and reset outlets",
+        "unit": "EA",
+        "qty": 7,
+        "unit_price": 16.97
+      },
+      {
+        "code": "CLN-FIN",
+        "description": "Final cleaning, construction",
+        "unit": "SF",
+        "qty": 1008.28,
+        "unit_price": 0.26
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 47.3,
+        "unit_price": 1.08
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 111.08,
+        "unit_price": 0.98
+      }
+    ],
+    "adjuster_estimate": [
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 454.03,
+        "unit_price": 0.79
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 23.05,
+        "unit_price": 36.1
+      },
+      {
+        "code": "DRY-TXT",
+        "description": "Texture drywall, light orange peel",
+        "unit": "SF",
+        "qty": 435.27,
+        "unit_price": 0.79
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 47.3,
+        "unit_price": 1.08
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 310.03,
+        "unit_price": 3.41
+      },
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 1342.75,
+        "unit_price": 0.25
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 2,
+        "unit_price": 196.12
+      },
+      {
+        "code": "ELC-OUT",
+        "description": "Detach and reset outlets",
+        "unit": "EA",
+        "qty": 7,
+        "unit_price": 16.97
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 1150.49,
+        "unit_price": 1.08
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 39.95,
+        "unit_price": 3.95
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 111.08,
+        "unit_price": 0.98
+      }
+    ],
+    "ground_truth": {
+      "discrepancies": [
+        {
+          "code": "BSB-RMV",
+          "type": "missing",
+          "contractor_amount": 56.48,
+          "adjuster_amount": 0.0,
+          "difference": 56.48
+        },
+        {
+          "code": "CAB-DTC",
+          "type": "price",
+          "contractor_amount": 1072.98,
+          "adjuster_amount": 832.11,
+          "difference": 240.87
+        },
+        {
+          "code": "CLN-FIN",
+          "type": "missing",
+          "contractor_amount": 262.15,
+          "adjuster_amount": 0.0,
+          "difference": 262.15
+        },
+        {
+          "code": "DMP-HAL",
+          "type": "quantity",
+          "contractor_amount": 588.36,
+          "adjuster_amount": 392.24,
+          "difference": 196.12
+        },
+        {
+          "code": "PNT-TRM",
+          "type": "missing",
+          "contractor_amount": 370.96,
+          "adjuster_amount": 0.0,
+          "difference": 370.96
+        }
+      ],
+      "total_difference": 1126.58
+    }
+  },
+  {
+    "claim_id": "CLM-005",
+    "contractor_estimate": [
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 745.14,
+        "unit_price": 1.14
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 63.56,
+        "unit_price": 3.2
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 2065.37,
+        "unit_price": 1.26
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 10.37,
+        "unit_price": 39.4
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 119.86,
+        "unit_price": 0.9
+      },
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 308.39,
+        "unit_price": 6.61
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 8,
+        "unit_price": 62.68
+      },
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 182.38,
+        "unit_price": 0.87
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 5,
+        "unit_price": 65.31
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 112.35,
+        "unit_price": 1.13
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 276.58,
+        "unit_price": 1.58
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 11,
+        "unit_price": 89.53
+      },
+      {
+        "code": "WTR-AMV",
+        "description": "Air mover, per 24 hr period",
+        "unit": "EA",
+        "qty": 55,
+        "unit_price": 30.97
+      },
+      {
+        "code": "CLN-FIN",
+        "description": "Final cleaning, construction",
+        "unit": "SF",
+        "qty": 619.43,
+        "unit_price": 0.27
+      },
+      {
+        "code": "ELC-OUT",
+        "description": "Detach and reset outlets",
+        "unit": "EA",
+        "qty": 8,
+        "unit_price": 18.85
+      },
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 155.58,
+        "unit_price": 0.78
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 4,
+        "unit_price": 228.63
+      }
+    ],
+    "adjuster_estimate": [
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 155.58,
+        "unit_price": 0.78
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 8.66,
+        "unit_price": 39.4
+      },
+      {
+        "code": "ELC-OUT",
+        "description": "Detach and reset outlets",
+        "unit": "EA",
+        "qty": 8,
+        "unit_price": 18.85
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 4,
+        "unit_price": 228.63
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 5,
+        "unit_price": 65.31
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 11,
+        "unit_price": 89.53
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 745.14,
+        "unit_price": 1.14
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 276.58,
+        "unit_price": 1.58
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 119.86,
+        "unit_price": 0.9
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 79.5,
+        "unit_price": 1.13
+      },
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 308.39,
+        "unit_price": 6.61
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 8,
+        "unit_price": 50.35
+      },
+      {
+        "code": "WTR-AMV",
+        "description": "Air mover, per 24 hr period",
+        "unit": "EA",
+        "qty": 55,
+        "unit_price": 22.66
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 2065.37,
+        "unit_price": 1.26
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 63.56,
+        "unit_price": 3.2
+      }
+    ],
+    "ground_truth": {
+      "discrepancies": [
+        {
+          "code": "BSB-RMV",
+          "type": "missing",
+          "contractor_amount": 158.67,
+          "adjuster_amount": 0.0,
+          "difference": 158.67
+        },
+        {
+          "code": "CAB-DTC",
+          "type": "quantity",
+          "contractor_amount": 408.58,
+          "adjuster_amount": 341.2,
+          "difference": 67.38
+        },
+        {
+          "code": "CLN-FIN",
+          "type": "missing",
+          "contractor_amount": 167.25,
+          "adjuster_amount": 0.0,
+          "difference": 167.25
+        },
+        {
+          "code": "CON-MOV",
+          "type": "price",
+          "contractor_amount": 501.44,
+          "adjuster_amount": 402.8,
+          "difference": 98.64
+        },
+        {
+          "code": "INS-BAT",
+          "type": "quantity",
+          "contractor_amount": 126.96,
+          "adjuster_amount": 89.84,
+          "difference": 37.12
+        },
+        {
+          "code": "WTR-AMV",
+          "type": "price",
+          "contractor_amount": 1703.35,
+          "adjuster_amount": 1246.3,
+          "difference": 457.05
+        }
+      ],
+      "total_difference": 986.11
+    }
+  },
+  {
+    "claim_id": "CLM-006",
+    "contractor_estimate": [
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 15.7,
+        "unit_price": 41.93
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 361.65,
+        "unit_price": 1.56
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 359.99,
+        "unit_price": 3.7
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 3,
+        "unit_price": 80.26
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 216.78,
+        "unit_price": 0.56
+      },
+      {
+        "code": "DRY-INS",
+        "description": "Install drywall, 1/2 in, hung and taped",
+        "unit": "SF",
+        "qty": 535.06,
+        "unit_price": 2.94
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 597.05,
+        "unit_price": 0.91
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 157.46,
+        "unit_price": 0.74
+      },
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 1029.03,
+        "unit_price": 5.07
+      },
+      {
+        "code": "DRY-RMV",
+        "description": "Remove drywall, wet, up to 2 ft",
+        "unit": "LF",
+        "qty": 97.77,
+        "unit_price": 2.55
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 1,
+        "unit_price": 192.82
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 367.42,
+        "unit_price": 1.01
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 1389.79,
+        "unit_price": 1.36
+      },
+      {
+        "code": "WTR-AMV",
+        "description": "Air mover, per 24 hr period",
+        "unit": "EA",
+        "qty": 55,
+        "unit_price": 33.78
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 7,
+        "unit_price": 47.06
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 65.86,
+        "unit_price": 3.25
+      },
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 228.24,
+        "unit_price": 0.67
+      },
+      {
+        "code": "DRY-TXT",
+        "description": "Texture drywall, light orange peel",
+        "unit": "SF",
+        "qty": 707.57,
+        "unit_price": 0.64
+      }
+    ],
+    "adjuster_estimate": [
+      {
+        "code": "DRY-INS",
+        "description": "Install drywall, 1/2 in, hung and taped",
+        "unit": "SF",
+        "qty": 535.06,
+        "unit_price": 2.94
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 1389.79,
+        "unit_price": 1.36
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 185.07,
+        "unit_price": 1.56
+      },
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 228.24,
+        "unit_price": 0.67
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 367.42,
+        "unit_price": 1.01
+      },
+      {
+        "code": "WTR-AMV",
+        "description": "Air mover, per 24 hr period",
+        "unit": "EA",
+        "qty": 55,
+        "unit_price": 33.78
+      },
+      {
+        "code": "DRY-TXT",
+        "description": "Texture drywall, light orange peel",
+        "unit": "SF",
+        "qty": 707.57,
+        "unit_price": 0.64
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 1,
+        "unit_price": 192.82
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 65.86,
+        "unit_price": 3.25
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 7,
+        "unit_price": 47.06
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 359.99,
+        "unit_price": 3.7
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 157.46,
+        "unit_price": 0.74
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 597.05,
+        "unit_price": 0.91
+      },
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 768.9,
+        "unit_price": 5.07
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 3,
+        "unit_price": 80.26
+      }
+    ],
+    "ground_truth": {
+      "discrepancies": [
+        {
+          "code": "CAB-DTC",
+          "type": "missing",
+          "contractor_amount": 658.3,
+          "adjuster_amount": 0.0,
+          "difference": 658.3
+        },
+        {
+          "code": "DRY-RMV",
+          "type": "missing",
+          "contractor_amount": 249.31,
+          "adjuster_amount": 0.0,
+          "difference": 249.31
+        },
+        {
+          "code": "FLR-LVP",
+          "type": "quantity",
+          "contractor_amount": 5217.18,
+          "adjuster_amount": 3898.32,
+          "difference": 1318.86
+        },
+        {
+          "code": "FLR-RMV",
+          "type": "missing",
+          "contractor_amount": 121.4,
+          "adjuster_amount": 0.0,
+          "difference": 121.4
+        },
+        {
+          "code": "PNT-TRM",
+          "type": "quantity",
+          "contractor_amount": 564.17,
+          "adjuster_amount": 288.71,
+          "difference": 275.46
+        }
+      ],
+      "total_difference": 2623.33
+    }
+  },
+  {
+    "claim_id": "CLM-007",
+    "contractor_estimate": [
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 18.23,
+        "unit_price": 60.15
+      },
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 1653.67,
+        "unit_price": 0.42
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 2300.73,
+        "unit_price": 1.28
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 245.78,
+        "unit_price": 1.35
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 144.52,
+        "unit_price": 0.93
+      },
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 1119.04,
+        "unit_price": 0.96
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 161.04,
+        "unit_price": 0.65
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 32.14,
+        "unit_price": 3.67
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 1230.99,
+        "unit_price": 1.08
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 9,
+        "unit_price": 66.28
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 224.19,
+        "unit_price": 2.82
+      },
+      {
+        "code": "DRY-RMV",
+        "description": "Remove drywall, wet, up to 2 ft",
+        "unit": "LF",
+        "qty": 206.6,
+        "unit_price": 3.05
+      },
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 284.63,
+        "unit_price": 0.93
+      },
+      {
+        "code": "DRY-INS",
+        "description": "Install drywall, 1/2 in, hung and taped",
+        "unit": "SF",
+        "qty": 374.76,
+        "unit_price": 3.15
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 324.67,
+        "unit_price": 1.21
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 13,
+        "unit_price": 83.12
+      }
+    ],
+    "adjuster_estimate": [
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 18.23,
+        "unit_price": 60.15
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 161.04,
+        "unit_price": 0.54
+      },
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 1653.67,
+        "unit_price": 0.42
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 324.67,
+        "unit_price": 1.21
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 2300.73,
+        "unit_price": 1.28
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 245.78,
+        "unit_price": 1.35
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 106.18,
+        "unit_price": 0.93
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 1230.99,
+        "unit_price": 1.08
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 9,
+        "unit_price": 66.28
+      },
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 284.63,
+        "unit_price": 0.93
+      },
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 1119.04,
+        "unit_price": 0.96
+      },
+      {
+        "code": "DRY-INS",
+        "description": "Install drywall, 1/2 in, hung and taped",
+        "unit": "SF",
+        "qty": 184.84,
+        "unit_price": 3.15
+      },
+      {
+        "code": "DRY-RMV",
+        "description": "Remove drywall, wet, up to 2 ft",
+        "unit": "LF",
+        "qty": 206.6,
+        "unit_price": 3.05
+      },
+      {
+        "code": "EQP-DEC",
+        "description": "Equipment decontamination",
+        "unit": "EA",
+        "qty": 1,
+        "unit_price": 44.63
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 13,
+        "unit_price": 83.12
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 21.65,
+        "unit_price": 3.67
+      }
+    ],
+    "ground_truth": {
+      "discrepancies": [
+        {
+          "code": "BSB-INS",
+          "type": "missing",
+          "contractor_amount": 632.22,
+          "adjuster_amount": 0.0,
+          "difference": 632.22
+        },
+        {
+          "code": "CTN-MSK",
+          "type": "quantity",
+          "contractor_amount": 134.4,
+          "adjuster_amount": 98.75,
+          "difference": 35.65
+        },
+        {
+          "code": "DOR-CAS",
+          "type": "quantity",
+          "contractor_amount": 117.95,
+          "adjuster_amount": 79.46,
+          "difference": 38.49
+        },
+        {
+          "code": "DRY-INS",
+          "type": "quantity",
+          "contractor_amount": 1180.49,
+          "adjuster_amount": 582.25,
+          "difference": 598.24
+        },
+        {
+          "code": "EQP-DEC",
+          "type": "adjuster_only",
+          "contractor_amount": 0.0,
+          "adjuster_amount": 44.63,
+          "difference": -44.63
+        },
+        {
+          "code": "FLR-RMV",
+          "type": "price",
+          "contractor_amount": 104.68,
+          "adjuster_amount": 86.96,
+          "difference": 17.72
+        }
+      ],
+      "total_difference": 1277.69
+    }
+  },
+  {
+    "claim_id": "CLM-008",
+    "contractor_estimate": [
+      {
+        "code": "CLN-FIN",
+        "description": "Final cleaning, construction",
+        "unit": "SF",
+        "qty": 816.91,
+        "unit_price": 0.26
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 333.38,
+        "unit_price": 1.05
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 5,
+        "unit_price": 84.43
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 1186.26,
+        "unit_price": 1.32
+      },
+      {
+        "code": "ELC-OUT",
+        "description": "Detach and reset outlets",
+        "unit": "EA",
+        "qty": 20,
+        "unit_price": 19.96
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 226.34,
+        "unit_price": 3.72
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 1056.17,
+        "unit_price": 0.99
+      },
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 740.14,
+        "unit_price": 1.0
+      },
+      {
+        "code": "DRY-INS",
+        "description": "Install drywall, 1/2 in, hung and taped",
+        "unit": "SF",
+        "qty": 712.27,
+        "unit_price": 3.36
+      },
+      {
+        "code": "DRY-RMV",
+        "description": "Remove drywall, wet, up to 2 ft",
+        "unit": "LF",
+        "qty": 251.31,
+        "unit_price": 2.89
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 8,
+        "unit_price": 60.76
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 22.66,
+        "unit_price": 61.51
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 66.93,
+        "unit_price": 0.88
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 4,
+        "unit_price": 205.64
+      }
+    ],
+    "adjuster_estimate": [
+      {
+        "code": "DRY-RMV",
+        "description": "Remove drywall, wet, up to 2 ft",
+        "unit": "LF",
+        "qty": 251.31,
+        "unit_price": 2.34
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 5,
+        "unit_price": 84.43
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 66.93,
+        "unit_price": 0.74
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 19.08,
+        "unit_price": 61.51
+      },
+      {
+        "code": "DRY-INS",
+        "description": "Install drywall, 1/2 in, hung and taped",
+        "unit": "SF",
+        "qty": 712.27,
+        "unit_price": 3.36
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 150.66,
+        "unit_price": 3.72
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 1186.26,
+        "unit_price": 1.32
+      },
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 740.14,
+        "unit_price": 1.0
+      },
+      {
+        "code": "SUP-FEE",
+        "description": "Supervision fee",
+        "unit": "HR",
+        "qty": 1,
+        "unit_price": 60.61
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 4,
+        "unit_price": 205.64
+      },
+      {
+        "code": "ELC-OUT",
+        "description": "Detach and reset outlets",
+        "unit": "EA",
+        "qty": 20,
+        "unit_price": 19.96
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 539.49,
+        "unit_price": 0.99
+      }
+    ],
+    "ground_truth": {
+      "discrepancies": [
+        {
+          "code": "BSB-INS",
+          "type": "quantity",
+          "contractor_amount": 841.98,
+          "adjuster_amount": 560.46,
+          "difference": 281.52
+        },
+        {
+          "code": "CAB-DTC",
+          "type": "quantity",
+          "contractor_amount": 1393.82,
+          "adjuster_amount": 1173.61,
+          "difference": 220.21
+        },
+        {
+          "code": "CLN-FIN",
+          "type": "missing",
+          "contractor_amount": 212.4,
+          "adjuster_amount": 0.0,
+          "difference": 212.4
+        },
+        {
+          "code": "CON-MOV",
+          "type": "missing",
+          "contractor_amount": 486.08,
+          "adjuster_amount": 0.0,
+          "difference": 486.08
+        },
+        {
+          "code": "CTN-MSK",
+          "type": "price",
+          "contractor_amount": 58.9,
+          "adjuster_amount": 49.53,
+          "difference": 9.37
+        },
+        {
+          "code": "DRY-RMV",
+          "type": "price",
+          "contractor_amount": 726.29,
+          "adjuster_amount": 588.07,
+          "difference": 138.22
+        },
+        {
+          "code": "INS-RMV",
+          "type": "missing",
+          "contractor_amount": 350.05,
+          "adjuster_amount": 0.0,
+          "difference": 350.05
+        },
+        {
+          "code": "PNT-WAL",
+          "type": "quantity",
+          "contractor_amount": 1045.61,
+          "adjuster_amount": 534.1,
+          "difference": 511.51
+        },
+        {
+          "code": "SUP-FEE",
+          "type": "adjuster_only",
+          "contractor_amount": 0.0,
+          "adjuster_amount": 60.61,
+          "difference": -60.61
+        }
+      ],
+      "total_difference": 2148.75
+    }
+  },
+  {
+    "claim_id": "CLM-009",
+    "contractor_estimate": [
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 4,
+        "unit_price": 67.5
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 4,
+        "unit_price": 76.44
+      },
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 192.29,
+        "unit_price": 4.92
+      },
+      {
+        "code": "CLN-FIN",
+        "description": "Final cleaning, construction",
+        "unit": "SF",
+        "qty": 460.92,
+        "unit_price": 0.26
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 3,
+        "unit_price": 191.3
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 50.11,
+        "unit_price": 0.9
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 21.64,
+        "unit_price": 40.16
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 1261.44,
+        "unit_price": 0.96
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 346.22,
+        "unit_price": 1.37
+      },
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 1258.6,
+        "unit_price": 0.34
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 1081.93,
+        "unit_price": 1.22
+      },
+      {
+        "code": "DRY-RMV",
+        "description": "Remove drywall, wet, up to 2 ft",
+        "unit": "LF",
+        "qty": 231.49,
+        "unit_price": 3.18
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 45.4,
+        "unit_price": 3.72
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 7,
+        "unit_price": 91.24
+      },
+      {
+        "code": "DRY-TXT",
+        "description": "Texture drywall, light orange peel",
+        "unit": "SF",
+        "qty": 610.89,
+        "unit_price": 0.73
+      },
+      {
+        "code": "DRY-INS",
+        "description": "Install drywall, 1/2 in, hung and taped",
+        "unit": "SF",
+        "qty": 859.38,
+        "unit_price": 2.95
+      }
+    ],
+    "adjuster_estimate": [
+      {
+        "code": "DRY-TXT",
+        "description": "Texture drywall, light orange peel",
+        "unit": "SF",
+        "qty": 610.89,
+        "unit_price": 0.73
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 1081.93,
+        "unit_price": 1.22
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 17.65,
+        "unit_price": 40.16
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 4,
+        "unit_price": 67.5
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 7,
+        "unit_price": 91.24
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 34.77,
+        "unit_price": 3.72
+      },
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 1258.6,
+        "unit_price": 0.34
+      },
+      {
+        "code": "CLN-FIN",
+        "description": "Final cleaning, construction",
+        "unit": "SF",
+        "qty": 460.92,
+        "unit_price": 0.26
+      },
+      {
+        "code": "DRY-RMV",
+        "description": "Remove drywall, wet, up to 2 ft",
+        "unit": "LF",
+        "qty": 231.49,
+        "unit_price": 3.18
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 4,
+        "unit_price": 76.44
+      },
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 192.29,
+        "unit_price": 4.92
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 346.22,
+        "unit_price": 1.37
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 50.11,
+        "unit_price": 0.9
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 2,
+        "unit_price": 191.3
+      },
+      {
+        "code": "EQP-DEC",
+        "description": "Equipment decontamination",
+        "unit": "EA",
+        "qty": 2,
+        "unit_price": 40.24
+      },
+      {
+        "code": "DRY-INS",
+        "description": "Install drywall, 1/2 in, hung and taped",
+        "unit": "SF",
+        "qty": 859.38,
+        "unit_price": 2.95
+      }
+    ],
+    "ground_truth": {
+      "discrepancies": [
+        {
+          "code": "CAB-DTC",
+          "type": "quantity",
+          "contractor_amount": 869.06,
+          "adjuster_amount": 708.82,
+          "difference": 160.24
+        },
+        {
+          "code": "DMP-HAL",
+          "type": "quantity",
+          "contractor_amount": 573.9,
+          "adjuster_amount": 382.6,
+          "difference": 191.3
+        },
+        {
+          "code": "DOR-CAS",
+          "type": "quantity",
+          "contractor_amount": 168.89,
+          "adjuster_amount": 129.34,
+          "difference": 39.55
+        },
+        {
+          "code": "EQP-DEC",
+          "type": "adjuster_only",
+          "contractor_amount": 0.0,
+          "adjuster_amount": 80.48,
+          "difference": -80.48
+        },
+        {
+          "code": "WTR-EXT",
+          "type": "missing",
+          "contractor_amount": 1210.98,
+          "adjuster_amount": 0.0,
+          "difference": 1210.98
+        }
+      ],
+      "total_difference": 1521.59
+    }
+  },
+  {
+    "claim_id": "CLM-010",
+    "contractor_estimate": [
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 9,
+        "unit_price": 59.11
+      },
+      {
+        "code": "WTR-AMV",
+        "description": "Air mover, per 24 hr period",
+        "unit": "EA",
+        "qty": 36,
+        "unit_price": 33.59
+      },
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 990.2,
+        "unit_price": 1.08
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 55.25,
+        "unit_price": 4.02
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 112.06,
+        "unit_price": 3.25
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 6.48,
+        "unit_price": 47.4
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 100.54,
+        "unit_price": 1.38
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 64.38,
+        "unit_price": 0.78
+      },
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 1753.23,
+        "unit_price": 0.4
+      },
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 696.85,
+        "unit_price": 6.58
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 5,
+        "unit_price": 76.52
+      },
+      {
+        "code": "CLN-FIN",
+        "description": "Final cleaning, construction",
+        "unit": "SF",
+        "qty": 821.96,
+        "unit_price": 0.25
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 715.61,
+        "unit_price": 1.34
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 15,
+        "unit_price": 73.82
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 141.07,
+        "unit_price": 1.8
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 3,
+        "unit_price": 198.51
+      },
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 226.24,
+        "unit_price": 0.79
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 610.45,
+        "unit_price": 0.72
+      }
+    ],
+    "adjuster_estimate": [
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 226.24,
+        "unit_price": 0.79
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 89.4,
+        "unit_price": 3.25
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 610.45,
+        "unit_price": 0.72
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 3,
+        "unit_price": 198.51
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 3.35,
+        "unit_price": 47.4
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 9,
+        "unit_price": 59.11
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 715.61,
+        "unit_price": 1.34
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 100.54,
+        "unit_price": 1.38
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 64.38,
+        "unit_price": 0.78
+      },
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 990.2,
+        "unit_price": 0.83
+      },
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 1753.23,
+        "unit_price": 0.4
+      },
+      {
+        "code": "WTR-AMV",
+        "description": "Air mover, per 24 hr period",
+        "unit": "EA",
+        "qty": 36,
+        "unit_price": 27.41
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 5,
+        "unit_price": 76.52
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 55.25,
+        "unit_price": 4.02
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 141.07,
+        "unit_price": 1.8
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 15,
+        "unit_price": 73.82
+      }
+    ],
+    "ground_truth": {
+      "discrepancies": [
+        {
+          "code": "BSB-INS",
+          "type": "quantity",
+          "contractor_amount": 364.2,
+          "adjuster_amount": 290.55,
+          "difference": 73.65
+        },
+        {
+          "code": "CAB-DTC",
+          "type": "quantity",
+          "contractor_amount": 307.15,
+          "adjuster_amount": 158.79,
+          "difference": 148.36
+        },
+        {
+          "code": "CLN-FIN",
+          "type": "missing",
+          "contractor_amount": 205.49,
+          "adjuster_amount": 0.0,
+          "difference": 205.49
+        },
+        {
+          "code": "FLR-LVP",
+          "type": "missing",
+          "contractor_amount": 4585.27,
+          "adjuster_amount": 0.0,
+          "difference": 4585.27
+        },
+        {
+          "code": "FLR-UND",
+          "type": "price",
+          "contractor_amount": 1069.42,
+          "adjuster_amount": 821.87,
+          "difference": 247.55
+        },
+        {
+          "code": "WTR-AMV",
+          "type": "price",
+          "contractor_amount": 1209.24,
+          "adjuster_amount": 986.76,
+          "difference": 222.48
+        }
+      ],
+      "total_difference": 5482.8
+    }
+  },
+  {
+    "claim_id": "CLM-011",
+    "contractor_estimate": [
+      {
+        "code": "DRY-INS",
+        "description": "Install drywall, 1/2 in, hung and taped",
+        "unit": "SF",
+        "qty": 548.77,
+        "unit_price": 2.29
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 18,
+        "unit_price": 91.49
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 1757.12,
+        "unit_price": 1.37
+      },
+      {
+        "code": "DRY-RMV",
+        "description": "Remove drywall, wet, up to 2 ft",
+        "unit": "LF",
+        "qty": 153.41,
+        "unit_price": 3.5
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 384.51,
+        "unit_price": 1.4
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 5,
+        "unit_price": 61.26
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 390.15,
+        "unit_price": 2.87
+      },
+      {
+        "code": "WTR-AMV",
+        "description": "Air mover, per 24 hr period",
+        "unit": "EA",
+        "qty": 17,
+        "unit_price": 26.02
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 75.72,
+        "unit_price": 0.86
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 3,
+        "unit_price": 214.42
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 269.77,
+        "unit_price": 1.36
+      },
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 314.1,
+        "unit_price": 0.39
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 15.84,
+        "unit_price": 51.14
+      },
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 235.68,
+        "unit_price": 0.77
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 218.3,
+        "unit_price": 0.72
+      },
+      {
+        "code": "ELC-OUT",
+        "description": "Detach and reset outlets",
+        "unit": "EA",
+        "qty": 15,
+        "unit_price": 16.28
+      },
+      {
+        "code": "DRY-TXT",
+        "description": "Texture drywall, light orange peel",
+        "unit": "SF",
+        "qty": 426.52,
+        "unit_price": 0.58
+      }
+    ],
+    "adjuster_estimate": [
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 314.1,
+        "unit_price": 0.39
+      },
+      {
+        "code": "WTR-AMV",
+        "description": "Air mover, per 24 hr period",
+        "unit": "EA",
+        "qty": 17,
+        "unit_price": 26.02
+      },
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 235.68,
+        "unit_price": 0.55
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 18,
+        "unit_price": 91.49
+      },
+      {
+        "code": "DRY-INS",
+        "description": "Install drywall, 1/2 in, hung and taped",
+        "unit": "SF",
+        "qty": 548.77,
+        "unit_price": 2.29
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 3,
+        "unit_price": 61.26
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 15.84,
+        "unit_price": 51.14
+      },
+      {
+        "code": "DRY-TXT",
+        "description": "Texture drywall, light orange peel",
+        "unit": "SF",
+        "qty": 426.52,
+        "unit_price": 0.58
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 390.15,
+        "unit_price": 2.87
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 1757.12,
+        "unit_price": 1.37
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 75.72,
+        "unit_price": 0.86
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 384.51,
+        "unit_price": 1.16
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 3,
+        "unit_price": 214.42
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 218.3,
+        "unit_price": 0.72
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 123.44,
+        "unit_price": 1.36
+      }
+    ],
+    "ground_truth": {
+      "discrepancies": [
+        {
+          "code": "BSB-RMV",
+          "type": "price",
+          "contractor_amount": 181.47,
+          "adjuster_amount": 129.62,
+          "difference": 51.85
+        },
+        {
+          "code": "CON-MOV",
+          "type": "quantity",
+          "contractor_amount": 306.3,
+          "adjuster_amount": 183.78,
+          "difference": 122.52
+        },
+        {
+          "code": "DRY-RMV",
+          "type": "missing",
+          "contractor_amount": 536.94,
+          "adjuster_amount": 0.0,
+          "difference": 536.94
+        },
+        {
+          "code": "ELC-OUT",
+          "type": "missing",
+          "contractor_amount": 244.2,
+          "adjuster_amount": 0.0,
+          "difference": 244.2
+        },
+        {
+          "code": "INS-BAT",
+          "type": "price",
+          "contractor_amount": 538.31,
+          "adjuster_amount": 446.03,
+          "difference": 92.28
+        },
+        {
+          "code": "WTR-EXT",
+          "type": "quantity",
+          "contractor_amount": 366.89,
+          "adjuster_amount": 167.88,
+          "difference": 199.01
+        }
+      ],
+      "total_difference": 1246.8
+    }
+  },
+  {
+    "claim_id": "CLM-012",
+    "contractor_estimate": [
+      {
+        "code": "ELC-OUT",
+        "description": "Detach and reset outlets",
+        "unit": "EA",
+        "qty": 11,
+        "unit_price": 15.16
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 355.96,
+        "unit_price": 1.08
+      },
+      {
+        "code": "CLN-FIN",
+        "description": "Final cleaning, construction",
+        "unit": "SF",
+        "qty": 1310.92,
+        "unit_price": 0.26
+      },
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 1193.55,
+        "unit_price": 5.31
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 239.17,
+        "unit_price": 0.76
+      },
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 69.71,
+        "unit_price": 0.92
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 103.19,
+        "unit_price": 1.18
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 93.01,
+        "unit_price": 3.73
+      },
+      {
+        "code": "WTR-AMV",
+        "description": "Air mover, per 24 hr period",
+        "unit": "EA",
+        "qty": 60,
+        "unit_price": 35.3
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 16.93,
+        "unit_price": 50.06
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 4,
+        "unit_price": 174.05
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 103.24,
+        "unit_price": 1.63
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 697.74,
+        "unit_price": 1.07
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 6,
+        "unit_price": 45.51
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 5,
+        "unit_price": 83.45
+      }
+    ],
+    "adjuster_estimate": [
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 103.19,
+        "unit_price": 1.18
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 3,
+        "unit_price": 83.45
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 16.93,
+        "unit_price": 50.06
+      },
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 1193.55,
+        "unit_price": 4.03
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 6,
+        "unit_price": 45.51
+      },
+      {
+        "code": "WTR-AMV",
+        "description": "Air mover, per 24 hr period",
+        "unit": "EA",
+        "qty": 60,
+        "unit_price": 35.3
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 697.74,
+        "unit_price": 1.07
+      },
+      {
+        "code": "ELC-OUT",
+        "description": "Detach and reset outlets",
+        "unit": "EA",
+        "qty": 11,
+        "unit_price": 15.16
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 4,
+        "unit_price": 174.05
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 64.87,
+        "unit_price": 1.63
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 355.96,
+        "unit_price": 1.08
+      },
+      {
+        "code": "CLN-FIN",
+        "description": "Final cleaning, construction",
+        "unit": "SF",
+        "qty": 1310.92,
+        "unit_price": 0.23
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 93.01,
+        "unit_price": 3.73
+      }
+    ],
+    "ground_truth": {
+      "discrepancies": [
+        {
+          "code": "BSB-RMV",
+          "type": "missing",
+          "contractor_amount": 64.13,
+          "adjuster_amount": 0.0,
+          "difference": 64.13
+        },
+        {
+          "code": "CLN-FIN",
+          "type": "price",
+          "contractor_amount": 340.84,
+          "adjuster_amount": 301.51,
+          "difference": 39.33
+        },
+        {
+          "code": "CTN-MSK",
+          "type": "missing",
+          "contractor_amount": 181.77,
+          "adjuster_amount": 0.0,
+          "difference": 181.77
+        },
+        {
+          "code": "FLR-LVP",
+          "type": "price",
+          "contractor_amount": 6337.75,
+          "adjuster_amount": 4810.01,
+          "difference": 1527.74
+        },
+        {
+          "code": "PNT-TRM",
+          "type": "quantity",
+          "contractor_amount": 168.28,
+          "adjuster_amount": 105.74,
+          "difference": 62.54
+        },
+        {
+          "code": "WTR-MON",
+          "type": "quantity",
+          "contractor_amount": 417.25,
+          "adjuster_amount": 250.35,
+          "difference": 166.9
+        }
+      ],
+      "total_difference": 2042.41
+    }
+  },
+  {
+    "claim_id": "CLM-013",
+    "contractor_estimate": [
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 756.21,
+        "unit_price": 0.43
+      },
+      {
+        "code": "DRY-TXT",
+        "description": "Texture drywall, light orange peel",
+        "unit": "SF",
+        "qty": 309.2,
+        "unit_price": 0.75
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 189.32,
+        "unit_price": 0.67
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 4,
+        "unit_price": 64.01
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 4,
+        "unit_price": 218.61
+      },
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 102.51,
+        "unit_price": 0.94
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 17.45,
+        "unit_price": 54.34
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 6,
+        "unit_price": 63.45
+      },
+      {
+        "code": "DRY-INS",
+        "description": "Install drywall, 1/2 in, hung and taped",
+        "unit": "SF",
+        "qty": 743.71,
+        "unit_price": 2.84
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 251.0,
+        "unit_price": 1.79
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 774.24,
+        "unit_price": 1.3
+      },
+      {
+        "code": "CLN-FIN",
+        "description": "Final cleaning, construction",
+        "unit": "SF",
+        "qty": 1799.17,
+        "unit_price": 0.3
+      },
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 1145.08,
+        "unit_price": 6.08
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 332.36,
+        "unit_price": 3.96
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 261.14,
+        "unit_price": 0.84
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 396.4,
+        "unit_price": 1.33
+      }
+    ],
+    "adjuster_estimate": [
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 332.36,
+        "unit_price": 3.96
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 189.32,
+        "unit_price": 0.67
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 774.24,
+        "unit_price": 1.3
+      },
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 1145.08,
+        "unit_price": 6.08
+      },
+      {
+        "code": "CLN-FIN",
+        "description": "Final cleaning, construction",
+        "unit": "SF",
+        "qty": 1799.17,
+        "unit_price": 0.3
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 396.4,
+        "unit_price": 1.33
+      },
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 102.51,
+        "unit_price": 0.94
+      },
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 756.21,
+        "unit_price": 0.43
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 17.45,
+        "unit_price": 54.34
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 4,
+        "unit_price": 218.61
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 251.0,
+        "unit_price": 1.79
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 6,
+        "unit_price": 63.45
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 4,
+        "unit_price": 64.01
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 135.77,
+        "unit_price": 0.84
+      },
+      {
+        "code": "DRY-INS",
+        "description": "Install drywall, 1/2 in, hung and taped",
+        "unit": "SF",
+        "qty": 743.71,
+        "unit_price": 2.84
+      }
+    ],
+    "ground_truth": {
+      "discrepancies": [
+        {
+          "code": "DRY-TXT",
+          "type": "missing",
+          "contractor_amount": 231.9,
+          "adjuster_amount": 0.0,
+          "difference": 231.9
+        },
+        {
+          "code": "INS-RMV",
+          "type": "quantity",
+          "contractor_amount": 219.36,
+          "adjuster_amount": 114.05,
+          "difference": 105.31
+        }
+      ],
+      "total_difference": 337.21
+    }
+  },
+  {
+    "claim_id": "CLM-014",
+    "contractor_estimate": [
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 633.98,
+        "unit_price": 0.81
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 1,
+        "unit_price": 231.14
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 124.83,
+        "unit_price": 3.92
+      },
+      {
+        "code": "CLN-FIN",
+        "description": "Final cleaning, construction",
+        "unit": "SF",
+        "qty": 1761.77,
+        "unit_price": 0.23
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 105.2,
+        "unit_price": 0.99
+      },
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 578.71,
+        "unit_price": 0.33
+      },
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 1148.03,
+        "unit_price": 7.01
+      },
+      {
+        "code": "DRY-TXT",
+        "description": "Texture drywall, light orange peel",
+        "unit": "SF",
+        "qty": 836.16,
+        "unit_price": 0.77
+      },
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 393.74,
+        "unit_price": 0.85
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 4,
+        "unit_price": 57.73
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 1297.2,
+        "unit_price": 1.08
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 5,
+        "unit_price": 78.6
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 214.41,
+        "unit_price": 0.62
+      },
+      {
+        "code": "DRY-RMV",
+        "description": "Remove drywall, wet, up to 2 ft",
+        "unit": "LF",
+        "qty": 204.38,
+        "unit_price": 3.6
+      },
+      {
+        "code": "WTR-AMV",
+        "description": "Air mover, per 24 hr period",
+        "unit": "EA",
+        "qty": 38,
+        "unit_price": 26.18
+      }
+    ],
+    "adjuster_estimate": [
+      {
+        "code": "DRY-RMV",
+        "description": "Remove drywall, wet, up to 2 ft",
+        "unit": "LF",
+        "qty": 204.38,
+        "unit_price": 3.6
+      },
+      {
+        "code": "WTR-AMV",
+        "description": "Air mover, per 24 hr period",
+        "unit": "EA",
+        "qty": 38,
+        "unit_price": 26.18
+      },
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 633.98,
+        "unit_price": 0.81
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 124.83,
+        "unit_price": 3.92
+      },
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 393.74,
+        "unit_price": 0.85
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 2,
+        "unit_price": 57.73
+      },
+      {
+        "code": "CLN-FIN",
+        "description": "Final cleaning, construction",
+        "unit": "SF",
+        "qty": 1761.77,
+        "unit_price": 0.23
+      },
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 1148.03,
+        "unit_price": 7.01
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 105.2,
+        "unit_price": 0.99
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 1297.2,
+        "unit_price": 1.08
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 1,
+        "unit_price": 231.14
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 5,
+        "unit_price": 78.6
+      },
+      {
+        "code": "DRY-TXT",
+        "description": "Texture drywall, light orange peel",
+        "unit": "SF",
+        "qty": 608.68,
+        "unit_price": 0.77
+      }
+    ],
+    "ground_truth": {
+      "discrepancies": [
+        {
+          "code": "DRY-TXT",
+          "type": "quantity",
+          "contractor_amount": 643.84,
+          "adjuster_amount": 468.68,
+          "difference": 175.16
+        },
+        {
+          "code": "FLR-RMV",
+          "type": "missing",
+          "contractor_amount": 132.93,
+          "adjuster_amount": 0.0,
+          "difference": 132.93
+        },
+        {
+          "code": "WTR-ANT",
+          "type": "missing",
+          "contractor_amount": 190.97,
+          "adjuster_amount": 0.0,
+          "difference": 190.97
+        },
+        {
+          "code": "WTR-MON",
+          "type": "quantity",
+          "contractor_amount": 230.92,
+          "adjuster_amount": 115.46,
+          "difference": 115.46
+        }
+      ],
+      "total_difference": 614.52
+    }
+  },
+  {
+    "claim_id": "CLM-015",
+    "contractor_estimate": [
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 265.84,
+        "unit_price": 6.29
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 304.07,
+        "unit_price": 1.05
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 13,
+        "unit_price": 76.1
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 11.73,
+        "unit_price": 60.11
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 1,
+        "unit_price": 217.88
+      },
+      {
+        "code": "ELC-OUT",
+        "description": "Detach and reset outlets",
+        "unit": "EA",
+        "qty": 16,
+        "unit_price": 20.47
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 260.42,
+        "unit_price": 1.25
+      },
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 859.41,
+        "unit_price": 1.09
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 355.59,
+        "unit_price": 1.89
+      },
+      {
+        "code": "DRY-INS",
+        "description": "Install drywall, 1/2 in, hung and taped",
+        "unit": "SF",
+        "qty": 709.42,
+        "unit_price": 2.77
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 170.31,
+        "unit_price": 3.33
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 3,
+        "unit_price": 77.82
+      },
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 818.15,
+        "unit_price": 0.31
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 130.39,
+        "unit_price": 0.89
+      },
+      {
+        "code": "DRY-TXT",
+        "description": "Texture drywall, light orange peel",
+        "unit": "SF",
+        "qty": 400.93,
+        "unit_price": 0.74
+      },
+      {
+        "code": "WTR-AMV",
+        "description": "Air mover, per 24 hr period",
+        "unit": "EA",
+        "qty": 50,
+        "unit_price": 24.28
+      },
+      {
+        "code": "DRY-RMV",
+        "description": "Remove drywall, wet, up to 2 ft",
+        "unit": "LF",
+        "qty": 195.99,
+        "unit_price": 2.91
+      },
+      {
+        "code": "CLN-FIN",
+        "description": "Final cleaning, construction",
+        "unit": "SF",
+        "qty": 1225.98,
+        "unit_price": 0.19
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 958.13,
+        "unit_price": 0.6
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 152.14,
+        "unit_price": 1.25
+      },
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 383.86,
+        "unit_price": 0.65
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 5,
+        "unit_price": 50.46
+      }
+    ],
+    "adjuster_estimate": [
+      {
+        "code": "ELC-OUT",
+        "description": "Detach and reset outlets",
+        "unit": "EA",
+        "qty": 16,
+        "unit_price": 20.47
+      },
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 859.41,
+        "unit_price": 1.09
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 304.07,
+        "unit_price": 1.05
+      },
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 818.15,
+        "unit_price": 0.31
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 2,
+        "unit_price": 50.46
+      },
+      {
+        "code": "WTR-AMV",
+        "description": "Air mover, per 24 hr period",
+        "unit": "EA",
+        "qty": 50,
+        "unit_price": 24.28
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 958.13,
+        "unit_price": 0.6
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 170.31,
+        "unit_price": 3.33
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 355.59,
+        "unit_price": 1.89
+      },
+      {
+        "code": "DRY-RMV",
+        "description": "Remove drywall, wet, up to 2 ft",
+        "unit": "LF",
+        "qty": 195.99,
+        "unit_price": 2.91
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 13,
+        "unit_price": 76.1
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 1,
+        "unit_price": 217.88
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 260.42,
+        "unit_price": 1.09
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 152.14,
+        "unit_price": 1.06
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 11.73,
+        "unit_price": 60.11
+      },
+      {
+        "code": "DRY-TXT",
+        "description": "Texture drywall, light orange peel",
+        "unit": "SF",
+        "qty": 400.93,
+        "unit_price": 0.74
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 3,
+        "unit_price": 77.82
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 130.39,
+        "unit_price": 0.89
+      },
+      {
+        "code": "DRY-INS",
+        "description": "Install drywall, 1/2 in, hung and taped",
+        "unit": "SF",
+        "qty": 709.42,
+        "unit_price": 2.77
+      },
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 265.84,
+        "unit_price": 6.29
+      },
+      {
+        "code": "CLN-FIN",
+        "description": "Final cleaning, construction",
+        "unit": "SF",
+        "qty": 1225.98,
+        "unit_price": 0.19
+      }
+    ],
+    "ground_truth": {
+      "discrepancies": [
+        {
+          "code": "BSB-RMV",
+          "type": "missing",
+          "contractor_amount": 249.51,
+          "adjuster_amount": 0.0,
+          "difference": 249.51
+        },
+        {
+          "code": "CON-MOV",
+          "type": "quantity",
+          "contractor_amount": 252.3,
+          "adjuster_amount": 100.92,
+          "difference": 151.38
+        },
+        {
+          "code": "CTN-MSK",
+          "type": "price",
+          "contractor_amount": 190.18,
+          "adjuster_amount": 161.27,
+          "difference": 28.91
+        },
+        {
+          "code": "INS-BAT",
+          "type": "price",
+          "contractor_amount": 325.53,
+          "adjuster_amount": 283.86,
+          "difference": 41.67
+        }
+      ],
+      "total_difference": 471.47
+    }
+  },
+  {
+    "claim_id": "CLM-016",
+    "contractor_estimate": [
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 1080.87,
+        "unit_price": 0.7
+      },
+      {
+        "code": "CLN-FIN",
+        "description": "Final cleaning, construction",
+        "unit": "SF",
+        "qty": 956.42,
+        "unit_price": 0.23
+      },
+      {
+        "code": "ELC-OUT",
+        "description": "Detach and reset outlets",
+        "unit": "EA",
+        "qty": 6,
+        "unit_price": 22.57
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 3,
+        "unit_price": 66.01
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 1272.04,
+        "unit_price": 1.0
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 134.41,
+        "unit_price": 1.44
+      },
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 348.53,
+        "unit_price": 0.35
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 3,
+        "unit_price": 65.6
+      },
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 226.82,
+        "unit_price": 5.42
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 16.05,
+        "unit_price": 56.88
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 353.0,
+        "unit_price": 1.04
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 126.02,
+        "unit_price": 3.15
+      },
+      {
+        "code": "DRY-TXT",
+        "description": "Texture drywall, light orange peel",
+        "unit": "SF",
+        "qty": 213.36,
+        "unit_price": 0.65
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 1658.11,
+        "unit_price": 1.13
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 105.04,
+        "unit_price": 0.85
+      },
+      {
+        "code": "WTR-AMV",
+        "description": "Air mover, per 24 hr period",
+        "unit": "EA",
+        "qty": 35,
+        "unit_price": 29.68
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 74.21,
+        "unit_price": 4.11
+      },
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 271.89,
+        "unit_price": 0.66
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 16,
+        "unit_price": 80.82
+      },
+      {
+        "code": "DRY-INS",
+        "description": "Install drywall, 1/2 in, hung and taped",
+        "unit": "SF",
+        "qty": 891.48,
+        "unit_price": 2.65
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 2,
+        "unit_price": 222.5
+      }
+    ],
+    "adjuster_estimate": [
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 353.0,
+        "unit_price": 1.04
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 1658.11,
+        "unit_price": 1.13
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 126.02,
+        "unit_price": 3.15
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 2,
+        "unit_price": 158.77
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 16,
+        "unit_price": 80.82
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 16.05,
+        "unit_price": 56.88
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 105.04,
+        "unit_price": 0.85
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 134.41,
+        "unit_price": 1.44
+      },
+      {
+        "code": "CLN-FIN",
+        "description": "Final cleaning, construction",
+        "unit": "SF",
+        "qty": 956.42,
+        "unit_price": 0.23
+      },
+      {
+        "code": "WTR-AMV",
+        "description": "Air mover, per 24 hr period",
+        "unit": "EA",
+        "qty": 35,
+        "unit_price": 29.68
+      },
+      {
+        "code": "DRY-TXT",
+        "description": "Texture drywall, light orange peel",
+        "unit": "SF",
+        "qty": 213.36,
+        "unit_price": 0.65
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 34.8,
+        "unit_price": 4.11
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 1272.04,
+        "unit_price": 1.0
+      },
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 348.53,
+        "unit_price": 0.35
+      },
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 271.89,
+        "unit_price": 0.66
+      },
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 1080.87,
+        "unit_price": 0.62
+      },
+      {
+        "code": "DRY-INS",
+        "description": "Install drywall, 1/2 in, hung and taped",
+        "unit": "SF",
+        "qty": 891.48,
+        "unit_price": 2.65
+      },
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 226.82,
+        "unit_price": 5.42
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 3,
+        "unit_price": 66.01
+      }
+    ],
+    "ground_truth": {
+      "discrepancies": [
+        {
+          "code": "CON-MOV",
+          "type": "missing",
+          "contractor_amount": 196.8,
+          "adjuster_amount": 0.0,
+          "difference": 196.8
+        },
+        {
+          "code": "DMP-HAL",
+          "type": "price",
+          "contractor_amount": 445.0,
+          "adjuster_amount": 317.54,
+          "difference": 127.46
+        },
+        {
+          "code": "DOR-CAS",
+          "type": "quantity",
+          "contractor_amount": 305.0,
+          "adjuster_amount": 143.03,
+          "difference": 161.97
+        },
+        {
+          "code": "ELC-OUT",
+          "type": "missing",
+          "contractor_amount": 135.42,
+          "adjuster_amount": 0.0,
+          "difference": 135.42
+        },
+        {
+          "code": "FLR-UND",
+          "type": "price",
+          "contractor_amount": 756.61,
+          "adjuster_amount": 670.14,
+          "difference": 86.47
+        }
+      ],
+      "total_difference": 708.12
+    }
+  },
+  {
+    "claim_id": "CLM-017",
+    "contractor_estimate": [
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 238.43,
+        "unit_price": 3.92
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 10,
+        "unit_price": 66.5
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 79.41,
+        "unit_price": 1.11
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 312.87,
+        "unit_price": 0.71
+      },
+      {
+        "code": "CLN-FIN",
+        "description": "Final cleaning, construction",
+        "unit": "SF",
+        "qty": 1091.72,
+        "unit_price": 0.28
+      },
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 825.07,
+        "unit_price": 4.99
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 6,
+        "unit_price": 88.82
+      },
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 220.85,
+        "unit_price": 0.6
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 74.58,
+        "unit_price": 4.57
+      },
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 1731.91,
+        "unit_price": 0.3
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 810.2,
+        "unit_price": 1.06
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 4,
+        "unit_price": 63.35
+      },
+      {
+        "code": "ELC-OUT",
+        "description": "Detach and reset outlets",
+        "unit": "EA",
+        "qty": 10,
+        "unit_price": 18.6
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 286.59,
+        "unit_price": 1.01
+      }
+    ],
+    "adjuster_estimate": [
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 825.07,
+        "unit_price": 4.99
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 185.61,
+        "unit_price": 3.92
+      },
+      {
+        "code": "ELC-OUT",
+        "description": "Detach and reset outlets",
+        "unit": "EA",
+        "qty": 10,
+        "unit_price": 18.6
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 152.0,
+        "unit_price": 1.01
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 10,
+        "unit_price": 66.5
+      },
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 220.85,
+        "unit_price": 0.6
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 79.41,
+        "unit_price": 1.11
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 74.58,
+        "unit_price": 4.57
+      },
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 1731.91,
+        "unit_price": 0.3
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 4,
+        "unit_price": 63.35
+      },
+      {
+        "code": "CLN-FIN",
+        "description": "Final cleaning, construction",
+        "unit": "SF",
+        "qty": 1091.72,
+        "unit_price": 0.23
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 6,
+        "unit_price": 88.82
+      }
+    ],
+    "ground_truth": {
+      "discrepancies": [
+        {
+          "code": "BSB-INS",
+          "type": "quantity",
+          "contractor_amount": 934.65,
+          "adjuster_amount": 727.59,
+          "difference": 207.06
+        },
+        {
+          "code": "CLN-FIN",
+          "type": "price",
+          "contractor_amount": 305.68,
+          "adjuster_amount": 251.1,
+          "difference": 54.58
+        },
+        {
+          "code": "INS-BAT",
+          "type": "quantity",
+          "contractor_amount": 289.46,
+          "adjuster_amount": 153.52,
+          "difference": 135.94
+        },
+        {
+          "code": "INS-RMV",
+          "type": "missing",
+          "contractor_amount": 222.14,
+          "adjuster_amount": 0.0,
+          "difference": 222.14
+        },
+        {
+          "code": "PNT-WAL",
+          "type": "missing",
+          "contractor_amount": 858.81,
+          "adjuster_amount": 0.0,
+          "difference": 858.81
+        }
+      ],
+      "total_difference": 1478.53
+    }
+  },
+  {
+    "claim_id": "CLM-018",
+    "contractor_estimate": [
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 56.37,
+        "unit_price": 3.57
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 2167.76,
+        "unit_price": 1.18
+      },
+      {
+        "code": "DRY-RMV",
+        "description": "Remove drywall, wet, up to 2 ft",
+        "unit": "LF",
+        "qty": 192.98,
+        "unit_price": 2.2
+      },
+      {
+        "code": "WTR-AMV",
+        "description": "Air mover, per 24 hr period",
+        "unit": "EA",
+        "qty": 36,
+        "unit_price": 34.67
+      },
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 686.65,
+        "unit_price": 0.97
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 8,
+        "unit_price": 47.29
+      },
+      {
+        "code": "DRY-TXT",
+        "description": "Texture drywall, light orange peel",
+        "unit": "SF",
+        "qty": 665.22,
+        "unit_price": 0.66
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 18.7,
+        "unit_price": 50.52
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 104.03,
+        "unit_price": 1.86
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 331.57,
+        "unit_price": 1.07
+      },
+      {
+        "code": "DRY-INS",
+        "description": "Install drywall, 1/2 in, hung and taped",
+        "unit": "SF",
+        "qty": 860.36,
+        "unit_price": 2.56
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 282.42,
+        "unit_price": 0.96
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 447.47,
+        "unit_price": 0.51
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 1688.22,
+        "unit_price": 1.28
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 5,
+        "unit_price": 68.79
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 1,
+        "unit_price": 226.34
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 6,
+        "unit_price": 74.38
+      }
+    ],
+    "adjuster_estimate": [
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 2167.76,
+        "unit_price": 1.18
+      },
+      {
+        "code": "DRY-TXT",
+        "description": "Texture drywall, light orange peel",
+        "unit": "SF",
+        "qty": 665.22,
+        "unit_price": 0.66
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 8,
+        "unit_price": 47.29
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 18.7,
+        "unit_price": 36.69
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 5,
+        "unit_price": 68.79
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 447.47,
+        "unit_price": 0.51
+      },
+      {
+        "code": "SUP-FEE",
+        "description": "Supervision fee",
+        "unit": "HR",
+        "qty": 1,
+        "unit_price": 63.87
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 331.57,
+        "unit_price": 1.07
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 3,
+        "unit_price": 74.38
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 104.03,
+        "unit_price": 1.86
+      },
+      {
+        "code": "DRY-RMV",
+        "description": "Remove drywall, wet, up to 2 ft",
+        "unit": "LF",
+        "qty": 192.98,
+        "unit_price": 2.2
+      },
+      {
+        "code": "DRY-INS",
+        "description": "Install drywall, 1/2 in, hung and taped",
+        "unit": "SF",
+        "qty": 860.36,
+        "unit_price": 2.56
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 1,
+        "unit_price": 226.34
+      },
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 686.65,
+        "unit_price": 0.74
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 56.37,
+        "unit_price": 3.57
+      }
+    ],
+    "ground_truth": {
+      "discrepancies": [
+        {
+          "code": "CAB-DTC",
+          "type": "price",
+          "contractor_amount": 944.72,
+          "adjuster_amount": 686.1,
+          "difference": 258.62
+        },
+        {
+          "code": "FLR-UND",
+          "type": "price",
+          "contractor_amount": 666.05,
+          "adjuster_amount": 508.12,
+          "difference": 157.93
+        },
+        {
+          "code": "INS-BAT",
+          "type": "missing",
+          "contractor_amount": 271.12,
+          "adjuster_amount": 0.0,
+          "difference": 271.12
+        },
+        {
+          "code": "SUP-FEE",
+          "type": "adjuster_only",
+          "contractor_amount": 0.0,
+          "adjuster_amount": 63.87,
+          "difference": -63.87
+        },
+        {
+          "code": "WTR-AMV",
+          "type": "missing",
+          "contractor_amount": 1248.12,
+          "adjuster_amount": 0.0,
+          "difference": 1248.12
+        },
+        {
+          "code": "WTR-DHU",
+          "type": "quantity",
+          "contractor_amount": 446.28,
+          "adjuster_amount": 223.14,
+          "difference": 223.14
+        },
+        {
+          "code": "WTR-EXT",
+          "type": "missing",
+          "contractor_amount": 2160.92,
+          "adjuster_amount": 0.0,
+          "difference": 2160.92
+        }
+      ],
+      "total_difference": 4255.98
+    }
+  },
+  {
+    "claim_id": "CLM-019",
+    "contractor_estimate": [
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 106.88,
+        "unit_price": 1.07
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 31.38,
+        "unit_price": 3.17
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 345.86,
+        "unit_price": 0.7
+      },
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 366.48,
+        "unit_price": 1.07
+      },
+      {
+        "code": "ELC-OUT",
+        "description": "Detach and reset outlets",
+        "unit": "EA",
+        "qty": 13,
+        "unit_price": 15.67
+      },
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 514.95,
+        "unit_price": 0.33
+      },
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 240.77,
+        "unit_price": 5.89
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 253.51,
+        "unit_price": 0.77
+      },
+      {
+        "code": "WTR-AMV",
+        "description": "Air mover, per 24 hr period",
+        "unit": "EA",
+        "qty": 23,
+        "unit_price": 33.77
+      },
+      {
+        "code": "CLN-FIN",
+        "description": "Final cleaning, construction",
+        "unit": "SF",
+        "qty": 716.18,
+        "unit_price": 0.19
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 18,
+        "unit_price": 91.96
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 6,
+        "unit_price": 68.21
+      },
+      {
+        "code": "DRY-INS",
+        "description": "Install drywall, 1/2 in, hung and taped",
+        "unit": "SF",
+        "qty": 518.72,
+        "unit_price": 2.36
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 95.94,
+        "unit_price": 1.08
+      },
+      {
+        "code": "DRY-RMV",
+        "description": "Remove drywall, wet, up to 2 ft",
+        "unit": "LF",
+        "qty": 218.71,
+        "unit_price": 2.81
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 21.58,
+        "unit_price": 56.88
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 1567.46,
+        "unit_price": 1.04
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 1337.06,
+        "unit_price": 0.94
+      }
+    ],
+    "adjuster_estimate": [
+      {
+        "code": "DRY-RMV",
+        "description": "Remove drywall, wet, up to 2 ft",
+        "unit": "LF",
+        "qty": 139.61,
+        "unit_price": 2.81
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 345.86,
+        "unit_price": 0.7
+      },
+      {
+        "code": "ELC-OUT",
+        "description": "Detach and reset outlets",
+        "unit": "EA",
+        "qty": 13,
+        "unit_price": 15.67
+      },
+      {
+        "code": "WTR-AMV",
+        "description": "Air mover, per 24 hr period",
+        "unit": "EA",
+        "qty": 23,
+        "unit_price": 33.77
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 1567.46,
+        "unit_price": 1.04
+      },
+      {
+        "code": "DRY-INS",
+        "description": "Install drywall, 1/2 in, hung and taped",
+        "unit": "SF",
+        "qty": 518.72,
+        "unit_price": 2.36
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 6,
+        "unit_price": 68.21
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 31.38,
+        "unit_price": 3.17
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 21.58,
+        "unit_price": 56.88
+      },
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 366.48,
+        "unit_price": 1.07
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 95.94,
+        "unit_price": 1.08
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 253.51,
+        "unit_price": 0.77
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 106.88,
+        "unit_price": 1.07
+      },
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 240.77,
+        "unit_price": 5.89
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 1337.06,
+        "unit_price": 0.94
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 13,
+        "unit_price": 91.96
+      }
+    ],
+    "ground_truth": {
+      "discrepancies": [
+        {
+          "code": "CLN-FIN",
+          "type": "missing",
+          "contractor_amount": 136.07,
+          "adjuster_amount": 0.0,
+          "difference": 136.07
+        },
+        {
+          "code": "DRY-RMV",
+          "type": "quantity",
+          "contractor_amount": 614.58,
+          "adjuster_amount": 392.3,
+          "difference": 222.28
+        },
+        {
+          "code": "WTR-ANT",
+          "type": "missing",
+          "contractor_amount": 169.93,
+          "adjuster_amount": 0.0,
+          "difference": 169.93
+        },
+        {
+          "code": "WTR-DHU",
+          "type": "quantity",
+          "contractor_amount": 1655.28,
+          "adjuster_amount": 1195.48,
+          "difference": 459.8
+        }
+      ],
+      "total_difference": 988.08
+    }
+  },
+  {
+    "claim_id": "CLM-020",
+    "contractor_estimate": [
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 1502.37,
+        "unit_price": 1.45
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 21.46,
+        "unit_price": 57.02
+      },
+      {
+        "code": "WTR-AMV",
+        "description": "Air mover, per 24 hr period",
+        "unit": "EA",
+        "qty": 23,
+        "unit_price": 24.18
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 4,
+        "unit_price": 76.13
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 35.85,
+        "unit_price": 4.17
+      },
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 243.22,
+        "unit_price": 0.3
+      },
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 573.65,
+        "unit_price": 0.86
+      },
+      {
+        "code": "DRY-RMV",
+        "description": "Remove drywall, wet, up to 2 ft",
+        "unit": "LF",
+        "qty": 247.87,
+        "unit_price": 3.14
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 176.51,
+        "unit_price": 0.76
+      },
+      {
+        "code": "CLN-FIN",
+        "description": "Final cleaning, construction",
+        "unit": "SF",
+        "qty": 1655.48,
+        "unit_price": 0.27
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 147.56,
+        "unit_price": 0.96
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 358.19,
+        "unit_price": 3.71
+      },
+      {
+        "code": "DRY-INS",
+        "description": "Install drywall, 1/2 in, hung and taped",
+        "unit": "SF",
+        "qty": 543.1,
+        "unit_price": 2.85
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 281.43,
+        "unit_price": 0.88
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 6,
+        "unit_price": 48.05
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 1,
+        "unit_price": 202.0
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 242.23,
+        "unit_price": 1.77
+      }
+    ],
+    "adjuster_estimate": [
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 6,
+        "unit_price": 48.05
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 1,
+        "unit_price": 202.0
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 358.19,
+        "unit_price": 3.71
+      },
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 573.65,
+        "unit_price": 0.86
+      },
+      {
+        "code": "CLN-FIN",
+        "description": "Final cleaning, construction",
+        "unit": "SF",
+        "qty": 1655.48,
+        "unit_price": 0.27
+      },
+      {
+        "code": "DRY-INS",
+        "description": "Install drywall, 1/2 in, hung and taped",
+        "unit": "SF",
+        "qty": 543.1,
+        "unit_price": 2.85
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 21.46,
+        "unit_price": 45.75
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 176.51,
+        "unit_price": 0.76
+      },
+      {
+        "code": "DRY-RMV",
+        "description": "Remove drywall, wet, up to 2 ft",
+        "unit": "LF",
+        "qty": 247.87,
+        "unit_price": 3.14
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 147.56,
+        "unit_price": 0.96
+      },
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 243.22,
+        "unit_price": 0.3
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 242.23,
+        "unit_price": 1.77
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 4,
+        "unit_price": 54.75
+      },
+      {
+        "code": "WTR-AMV",
+        "description": "Air mover, per 24 hr period",
+        "unit": "EA",
+        "qty": 23,
+        "unit_price": 24.18
+      }
+    ],
+    "ground_truth": {
+      "discrepancies": [
+        {
+          "code": "CAB-DTC",
+          "type": "price",
+          "contractor_amount": 1223.65,
+          "adjuster_amount": 981.8,
+          "difference": 241.85
+        },
+        {
+          "code": "DOR-CAS",
+          "type": "missing",
+          "contractor_amount": 149.49,
+          "adjuster_amount": 0.0,
+          "difference": 149.49
+        },
+        {
+          "code": "INS-RMV",
+          "type": "missing",
+          "contractor_amount": 247.66,
+          "adjuster_amount": 0.0,
+          "difference": 247.66
+        },
+        {
+          "code": "PNT-WAL",
+          "type": "missing",
+          "contractor_amount": 2178.44,
+          "adjuster_amount": 0.0,
+          "difference": 2178.44
+        },
+        {
+          "code": "WTR-MON",
+          "type": "price",
+          "contractor_amount": 304.52,
+          "adjuster_amount": 219.0,
+          "difference": 85.52
+        }
+      ],
+      "total_difference": 2902.96
+    }
+  },
+  {
+    "claim_id": "CLM-021",
+    "contractor_estimate": [
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 9.62,
+        "unit_price": 60.64
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 530.01,
+        "unit_price": 0.47
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 228.78,
+        "unit_price": 1.19
+      },
+      {
+        "code": "ELC-OUT",
+        "description": "Detach and reset outlets",
+        "unit": "EA",
+        "qty": 17,
+        "unit_price": 15.94
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 4,
+        "unit_price": 242.29
+      },
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 306.37,
+        "unit_price": 0.92
+      },
+      {
+        "code": "DRY-INS",
+        "description": "Install drywall, 1/2 in, hung and taped",
+        "unit": "SF",
+        "qty": 715.95,
+        "unit_price": 2.33
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 1653.83,
+        "unit_price": 1.03
+      },
+      {
+        "code": "DRY-TXT",
+        "description": "Texture drywall, light orange peel",
+        "unit": "SF",
+        "qty": 827.77,
+        "unit_price": 0.66
+      },
+      {
+        "code": "WTR-AMV",
+        "description": "Air mover, per 24 hr period",
+        "unit": "EA",
+        "qty": 27,
+        "unit_price": 31.56
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 66.17,
+        "unit_price": 0.84
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 5,
+        "unit_price": 56.06
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 71.37,
+        "unit_price": 4.21
+      },
+      {
+        "code": "DRY-RMV",
+        "description": "Remove drywall, wet, up to 2 ft",
+        "unit": "LF",
+        "qty": 255.76,
+        "unit_price": 2.12
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 3,
+        "unit_price": 53.12
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 548.36,
+        "unit_price": 1.06
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 4,
+        "unit_price": 72.67
+      }
+    ],
+    "adjuster_estimate": [
+      {
+        "code": "DRY-RMV",
+        "description": "Remove drywall, wet, up to 2 ft",
+        "unit": "LF",
+        "qty": 255.76,
+        "unit_price": 2.12
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 9.62,
+        "unit_price": 60.64
+      },
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 306.37,
+        "unit_price": 0.92
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 1287.43,
+        "unit_price": 1.03
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 3,
+        "unit_price": 53.12
+      },
+      {
+        "code": "WTR-AMV",
+        "description": "Air mover, per 24 hr period",
+        "unit": "EA",
+        "qty": 23,
+        "unit_price": 31.56
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 71.37,
+        "unit_price": 4.21
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 530.01,
+        "unit_price": 0.47
+      },
+      {
+        "code": "DRY-TXT",
+        "description": "Texture drywall, light orange peel",
+        "unit": "SF",
+        "qty": 827.77,
+        "unit_price": 0.57
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 310.13,
+        "unit_price": 1.06
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 4,
+        "unit_price": 242.29
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 228.78,
+        "unit_price": 1.19
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 5,
+        "unit_price": 56.06
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 4,
+        "unit_price": 72.67
+      }
+    ],
+    "ground_truth": {
+      "discrepancies": [
+        {
+          "code": "DRY-INS",
+          "type": "missing",
+          "contractor_amount": 1668.16,
+          "adjuster_amount": 0.0,
+          "difference": 1668.16
+        },
+        {
+          "code": "DRY-TXT",
+          "type": "price",
+          "contractor_amount": 546.33,
+          "adjuster_amount": 471.83,
+          "difference": 74.5
+        },
+        {
+          "code": "ELC-OUT",
+          "type": "missing",
+          "contractor_amount": 270.98,
+          "adjuster_amount": 0.0,
+          "difference": 270.98
+        },
+        {
+          "code": "INS-RMV",
+          "type": "missing",
+          "contractor_amount": 55.58,
+          "adjuster_amount": 0.0,
+          "difference": 55.58
+        },
+        {
+          "code": "PNT-WAL",
+          "type": "quantity",
+          "contractor_amount": 1703.44,
+          "adjuster_amount": 1326.05,
+          "difference": 377.39
+        },
+        {
+          "code": "WTR-AMV",
+          "type": "quantity",
+          "contractor_amount": 852.12,
+          "adjuster_amount": 725.88,
+          "difference": 126.24
+        },
+        {
+          "code": "WTR-EXT",
+          "type": "quantity",
+          "contractor_amount": 581.26,
+          "adjuster_amount": 328.74,
+          "difference": 252.52
+        }
+      ],
+      "total_difference": 2825.37
+    }
+  },
+  {
+    "claim_id": "CLM-022",
+    "contractor_estimate": [
+      {
+        "code": "DRY-RMV",
+        "description": "Remove drywall, wet, up to 2 ft",
+        "unit": "LF",
+        "qty": 240.02,
+        "unit_price": 2.53
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 40.8,
+        "unit_price": 4.27
+      },
+      {
+        "code": "DRY-INS",
+        "description": "Install drywall, 1/2 in, hung and taped",
+        "unit": "SF",
+        "qty": 343.76,
+        "unit_price": 2.43
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 90.52,
+        "unit_price": 1.17
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 432.4,
+        "unit_price": 0.77
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 4,
+        "unit_price": 60.35
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 363.29,
+        "unit_price": 0.95
+      },
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 664.74,
+        "unit_price": 0.73
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 17.39,
+        "unit_price": 47.69
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 69.48,
+        "unit_price": 1.21
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 1672.84,
+        "unit_price": 1.11
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 4,
+        "unit_price": 73.4
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 193.03,
+        "unit_price": 2.87
+      },
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 529.59,
+        "unit_price": 4.95
+      },
+      {
+        "code": "ELC-OUT",
+        "description": "Detach and reset outlets",
+        "unit": "EA",
+        "qty": 16,
+        "unit_price": 17.65
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 4,
+        "unit_price": 165.86
+      }
+    ],
+    "adjuster_estimate": [
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 363.29,
+        "unit_price": 0.95
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 90.52,
+        "unit_price": 1.17
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 69.48,
+        "unit_price": 1.21
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 12.17,
+        "unit_price": 47.69
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 1672.84,
+        "unit_price": 1.11
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 432.4,
+        "unit_price": 0.77
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 40.8,
+        "unit_price": 4.27
+      },
+      {
+        "code": "DRY-RMV",
+        "description": "Remove drywall, wet, up to 2 ft",
+        "unit": "LF",
+        "qty": 240.02,
+        "unit_price": 2.53
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 4,
+        "unit_price": 73.4
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 4,
+        "unit_price": 165.86
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 193.03,
+        "unit_price": 2.87
+      },
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 529.59,
+        "unit_price": 4.95
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 4,
+        "unit_price": 60.35
+      },
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 664.74,
+        "unit_price": 0.73
+      }
+    ],
+    "ground_truth": {
+      "discrepancies": [
+        {
+          "code": "CAB-DTC",
+          "type": "quantity",
+          "contractor_amount": 829.33,
+          "adjuster_amount": 580.39,
+          "difference": 248.94
+        },
+        {
+          "code": "DRY-INS",
+          "type": "missing",
+          "contractor_amount": 835.34,
+          "adjuster_amount": 0.0,
+          "difference": 835.34
+        },
+        {
+          "code": "ELC-OUT",
+          "type": "missing",
+          "contractor_amount": 282.4,
+          "adjuster_amount": 0.0,
+          "difference": 282.4
+        }
+      ],
+      "total_difference": 1366.68
+    }
+  },
+  {
+    "claim_id": "CLM-023",
+    "contractor_estimate": [
+      {
+        "code": "DRY-TXT",
+        "description": "Texture drywall, light orange peel",
+        "unit": "SF",
+        "qty": 858.03,
+        "unit_price": 0.65
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 6,
+        "unit_price": 60.13
+      },
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 339.73,
+        "unit_price": 6.24
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 709.37,
+        "unit_price": 0.6
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 1117.84,
+        "unit_price": 0.99
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 368.27,
+        "unit_price": 0.99
+      },
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 229.25,
+        "unit_price": 0.59
+      },
+      {
+        "code": "CLN-FIN",
+        "description": "Final cleaning, construction",
+        "unit": "SF",
+        "qty": 344.12,
+        "unit_price": 0.26
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 255.47,
+        "unit_price": 1.2
+      },
+      {
+        "code": "DRY-RMV",
+        "description": "Remove drywall, wet, up to 2 ft",
+        "unit": "LF",
+        "qty": 187.2,
+        "unit_price": 2.14
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 16,
+        "unit_price": 80.23
+      },
+      {
+        "code": "DRY-INS",
+        "description": "Install drywall, 1/2 in, hung and taped",
+        "unit": "SF",
+        "qty": 219.66,
+        "unit_price": 3.23
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 349.96,
+        "unit_price": 2.82
+      },
+      {
+        "code": "ELC-OUT",
+        "description": "Detach and reset outlets",
+        "unit": "EA",
+        "qty": 6,
+        "unit_price": 20.28
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 1986.98,
+        "unit_price": 1.43
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 2,
+        "unit_price": 244.09
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 49.37,
+        "unit_price": 3.63
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 23.81,
+        "unit_price": 50.4
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 72.29,
+        "unit_price": 0.96
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 4,
+        "unit_price": 51.91
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 150.59,
+        "unit_price": 1.24
+      },
+      {
+        "code": "WTR-AMV",
+        "description": "Air mover, per 24 hr period",
+        "unit": "EA",
+        "qty": 41,
+        "unit_price": 33.31
+      }
+    ],
+    "adjuster_estimate": [
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 255.47,
+        "unit_price": 1.2
+      },
+      {
+        "code": "ELC-OUT",
+        "description": "Detach and reset outlets",
+        "unit": "EA",
+        "qty": 6,
+        "unit_price": 20.28
+      },
+      {
+        "code": "DRY-TXT",
+        "description": "Texture drywall, light orange peel",
+        "unit": "SF",
+        "qty": 858.03,
+        "unit_price": 0.58
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 431.05,
+        "unit_price": 0.6
+      },
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 229.25,
+        "unit_price": 0.59
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 1986.98,
+        "unit_price": 1.43
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 368.27,
+        "unit_price": 0.99
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 16,
+        "unit_price": 80.23
+      },
+      {
+        "code": "DRY-RMV",
+        "description": "Remove drywall, wet, up to 2 ft",
+        "unit": "LF",
+        "qty": 94.22,
+        "unit_price": 2.14
+      },
+      {
+        "code": "DRY-INS",
+        "description": "Install drywall, 1/2 in, hung and taped",
+        "unit": "SF",
+        "qty": 219.66,
+        "unit_price": 3.23
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 23.81,
+        "unit_price": 50.4
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 349.96,
+        "unit_price": 2.82
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 2,
+        "unit_price": 244.09
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 4,
+        "unit_price": 51.91
+      },
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 339.73,
+        "unit_price": 6.24
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 72.29,
+        "unit_price": 0.74
+      },
+      {
+        "code": "CLN-FIN",
+        "description": "Final cleaning, construction",
+        "unit": "SF",
+        "qty": 344.12,
+        "unit_price": 0.26
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 6,
+        "unit_price": 60.13
+      },
+      {
+        "code": "WTR-AMV",
+        "description": "Air mover, per 24 hr period",
+        "unit": "EA",
+        "qty": 41,
+        "unit_price": 33.31
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 78.14,
+        "unit_price": 1.24
+      }
+    ],
+    "ground_truth": {
+      "discrepancies": [
+        {
+          "code": "CTN-MSK",
+          "type": "price",
+          "contractor_amount": 69.4,
+          "adjuster_amount": 53.49,
+          "difference": 15.91
+        },
+        {
+          "code": "DOR-CAS",
+          "type": "missing",
+          "contractor_amount": 179.21,
+          "adjuster_amount": 0.0,
+          "difference": 179.21
+        },
+        {
+          "code": "DRY-RMV",
+          "type": "quantity",
+          "contractor_amount": 400.61,
+          "adjuster_amount": 201.63,
+          "difference": 198.98
+        },
+        {
+          "code": "DRY-TXT",
+          "type": "price",
+          "contractor_amount": 557.72,
+          "adjuster_amount": 497.66,
+          "difference": 60.06
+        },
+        {
+          "code": "FLR-RMV",
+          "type": "quantity",
+          "contractor_amount": 425.62,
+          "adjuster_amount": 258.63,
+          "difference": 166.99
+        },
+        {
+          "code": "PNT-TRM",
+          "type": "quantity",
+          "contractor_amount": 186.73,
+          "adjuster_amount": 96.89,
+          "difference": 89.84
+        },
+        {
+          "code": "WTR-EXT",
+          "type": "missing",
+          "contractor_amount": 1106.66,
+          "adjuster_amount": 0.0,
+          "difference": 1106.66
+        }
+      ],
+      "total_difference": 1817.65
+    }
+  },
+  {
+    "claim_id": "CLM-024",
+    "contractor_estimate": [
+      {
+        "code": "DRY-INS",
+        "description": "Install drywall, 1/2 in, hung and taped",
+        "unit": "SF",
+        "qty": 420.52,
+        "unit_price": 2.62
+      },
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 1110.45,
+        "unit_price": 0.28
+      },
+      {
+        "code": "DRY-RMV",
+        "description": "Remove drywall, wet, up to 2 ft",
+        "unit": "LF",
+        "qty": 61.45,
+        "unit_price": 3.15
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 112.12,
+        "unit_price": 0.93
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 1202.77,
+        "unit_price": 1.35
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 294.84,
+        "unit_price": 1.06
+      },
+      {
+        "code": "WTR-AMV",
+        "description": "Air mover, per 24 hr period",
+        "unit": "EA",
+        "qty": 28,
+        "unit_price": 27.77
+      },
+      {
+        "code": "BSB-INS",
+        "description": "Install baseboard, 3-1/4 in MDF",
+        "unit": "LF",
+        "qty": 398.97,
+        "unit_price": 2.9
+      },
+      {
+        "code": "WTR-EXT",
+        "description": "Water extraction from floor",
+        "unit": "SF",
+        "qty": 668.51,
+        "unit_price": 1.19
+      },
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 943.16,
+        "unit_price": 0.81
+      },
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 341.56,
+        "unit_price": 0.78
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 23.26,
+        "unit_price": 58.13
+      },
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 709.81,
+        "unit_price": 5.66
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 319.22,
+        "unit_price": 1.23
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 9,
+        "unit_price": 60.79
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 897.89,
+        "unit_price": 0.56
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 3,
+        "unit_price": 208.47
+      },
+      {
+        "code": "CLN-FIN",
+        "description": "Final cleaning, construction",
+        "unit": "SF",
+        "qty": 1952.24,
+        "unit_price": 0.2
+      },
+      {
+        "code": "ELC-OUT",
+        "description": "Detach and reset outlets",
+        "unit": "EA",
+        "qty": 11,
+        "unit_price": 14.64
+      },
+      {
+        "code": "DRY-TXT",
+        "description": "Texture drywall, light orange peel",
+        "unit": "SF",
+        "qty": 729.96,
+        "unit_price": 0.72
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 8,
+        "unit_price": 86.37
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 50.48,
+        "unit_price": 1.31
+      }
+    ],
+    "adjuster_estimate": [
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 9,
+        "unit_price": 60.79
+      },
+      {
+        "code": "WTR-AMV",
+        "description": "Air mover, per 24 hr period",
+        "unit": "EA",
+        "qty": 28,
+        "unit_price": 27.77
+      },
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 943.16,
+        "unit_price": 0.81
+      },
+      {
+        "code": "SUP-FEE",
+        "description": "Supervision fee",
+        "unit": "HR",
+        "qty": 1,
+        "unit_price": 68.37
+      },
+      {
+        "code": "DRY-TXT",
+        "description": "Texture drywall, light orange peel",
+        "unit": "SF",
+        "qty": 729.96,
+        "unit_price": 0.72
+      },
+      {
+        "code": "CLN-FIN",
+        "description": "Final cleaning, construction",
+        "unit": "SF",
+        "qty": 1372.13,
+        "unit_price": 0.2
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 897.89,
+        "unit_price": 0.56
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 112.12,
+        "unit_price": 0.79
+      },
+      {
+        "code": "ELC-OUT",
+        "description": "Detach and reset outlets",
+        "unit": "EA",
+        "qty": 11,
+        "unit_price": 14.64
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 1202.77,
+        "unit_price": 1.35
+      },
+      {
+        "code": "DRY-INS",
+        "description": "Install drywall, 1/2 in, hung and taped",
+        "unit": "SF",
+        "qty": 420.52,
+        "unit_price": 2.62
+      },
+      {
+        "code": "INS-BAT",
+        "description": "Install batt insulation, R-13",
+        "unit": "SF",
+        "qty": 50.48,
+        "unit_price": 1.31
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 3,
+        "unit_price": 208.47
+      },
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 709.81,
+        "unit_price": 5.66
+      },
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 341.56,
+        "unit_price": 0.78
+      },
+      {
+        "code": "DRY-RMV",
+        "description": "Remove drywall, wet, up to 2 ft",
+        "unit": "LF",
+        "qty": 61.45,
+        "unit_price": 3.15
+      },
+      {
+        "code": "INS-RMV",
+        "description": "Remove wet insulation",
+        "unit": "SF",
+        "qty": 294.84,
+        "unit_price": 1.06
+      },
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 1110.45,
+        "unit_price": 0.28
+      },
+      {
+        "code": "WTR-DHU",
+        "description": "Dehumidifier, per 24 hr period",
+        "unit": "EA",
+        "qty": 8,
+        "unit_price": 86.37
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 12.77,
+        "unit_price": 58.13
+      },
+      {
+        "code": "PNT-TRM",
+        "description": "Paint baseboard trim",
+        "unit": "LF",
+        "qty": 319.22,
+        "unit_price": 1.23
+      }
+    ],
+    "ground_truth": {
+      "discrepancies": [
+        {
+          "code": "BSB-INS",
+          "type": "missing",
+          "contractor_amount": 1157.01,
+          "adjuster_amount": 0.0,
+          "difference": 1157.01
+        },
+        {
+          "code": "CAB-DTC",
+          "type": "quantity",
+          "contractor_amount": 1352.1,
+          "adjuster_amount": 742.32,
+          "difference": 609.78
+        },
+        {
+          "code": "CLN-FIN",
+          "type": "quantity",
+          "contractor_amount": 390.45,
+          "adjuster_amount": 274.43,
+          "difference": 116.02
+        },
+        {
+          "code": "CTN-MSK",
+          "type": "price",
+          "contractor_amount": 104.27,
+          "adjuster_amount": 88.57,
+          "difference": 15.7
+        },
+        {
+          "code": "SUP-FEE",
+          "type": "adjuster_only",
+          "contractor_amount": 0.0,
+          "adjuster_amount": 68.37,
+          "difference": -68.37
+        },
+        {
+          "code": "WTR-EXT",
+          "type": "missing",
+          "contractor_amount": 795.53,
+          "adjuster_amount": 0.0,
+          "difference": 795.53
+        }
+      ],
+      "total_difference": 2625.67
+    }
+  },
+  {
+    "claim_id": "CLM-025",
+    "contractor_estimate": [
+      {
+        "code": "CLN-FIN",
+        "description": "Final cleaning, construction",
+        "unit": "SF",
+        "qty": 1831.47,
+        "unit_price": 0.25
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 499.99,
+        "unit_price": 0.54
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 54.81,
+        "unit_price": 3.18
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 150.85,
+        "unit_price": 0.95
+      },
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 1042.6,
+        "unit_price": 1.06
+      },
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 4,
+        "unit_price": 63.88
+      },
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 121.63,
+        "unit_price": 0.66
+      },
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 1769.66,
+        "unit_price": 0.33
+      },
+      {
+        "code": "FLR-LVP",
+        "description": "Install luxury vinyl plank",
+        "unit": "SF",
+        "qty": 1193.91,
+        "unit_price": 6.75
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 1185.19,
+        "unit_price": 1.06
+      },
+      {
+        "code": "DRY-RMV",
+        "description": "Remove drywall, wet, up to 2 ft",
+        "unit": "LF",
+        "qty": 46.37,
+        "unit_price": 2.62
+      },
+      {
+        "code": "WTR-MON",
+        "description": "Moisture monitoring, per day",
+        "unit": "DA",
+        "qty": 3,
+        "unit_price": 61.49
+      },
+      {
+        "code": "WTR-AMV",
+        "description": "Air mover, per 24 hr period",
+        "unit": "EA",
+        "qty": 43,
+        "unit_price": 33.5
+      },
+      {
+        "code": "ELC-OUT",
+        "description": "Detach and reset outlets",
+        "unit": "EA",
+        "qty": 4,
+        "unit_price": 18.1
+      },
+      {
+        "code": "DRY-TXT",
+        "description": "Texture drywall, light orange peel",
+        "unit": "SF",
+        "qty": 666.61,
+        "unit_price": 0.61
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 17.67,
+        "unit_price": 53.48
+      },
+      {
+        "code": "DMP-HAL",
+        "description": "Debris haul-off, per load",
+        "unit": "EA",
+        "qty": 1,
+        "unit_price": 216.72
+      }
+    ],
+    "adjuster_estimate": [
+      {
+        "code": "CON-MOV",
+        "description": "Contents move out and reset",
+        "unit": "HR",
+        "qty": 3,
+        "unit_price": 63.88
+      },
+      {
+        "code": "WTR-AMV",
+        "description": "Air mover, per 24 hr period",
+        "unit": "EA",
+        "qty": 20,
+        "unit_price": 33.5
+      },
+      {
+        "code": "DRY-RMV",
+        "description": "Remove drywall, wet, up to 2 ft",
+        "unit": "LF",
+        "qty": 22.21,
+        "unit_price": 2.62
+      },
+      {
+        "code": "DOR-CAS",
+        "description": "Remove and replace door casing",
+        "unit": "LF",
+        "qty": 54.81,
+        "unit_price": 2.64
+      },
+      {
+        "code": "WTR-ANT",
+        "description": "Apply antimicrobial agent",
+        "unit": "SF",
+        "qty": 1769.66,
+        "unit_price": 0.33
+      },
+      {
+        "code": "ELC-OUT",
+        "description": "Detach and reset outlets",
+        "unit": "EA",
+        "qty": 4,
+        "unit_price": 15.35
+      },
+      {
+        "code": "CLN-FIN",
+        "description": "Final cleaning, construction",
+        "unit": "SF",
+        "qty": 1831.47,
+        "unit_price": 0.25
+      },
+      {
+        "code": "CAB-DTC",
+        "description": "Detach and reset base cabinets",
+        "unit": "LF",
+        "qty": 17.67,
+        "unit_price": 53.48
+      },
+      {
+        "code": "CTN-MSK",
+        "description": "Containment barrier, poly",
+        "unit": "SF",
+        "qty": 150.85,
+        "unit_price": 0.95
+      },
+      {
+        "code": "DRY-TXT",
+        "description": "Texture drywall, light orange peel",
+        "unit": "SF",
+        "qty": 666.61,
+        "unit_price": 0.61
+      },
+      {
+        "code": "BSB-RMV",
+        "description": "Remove baseboard",
+        "unit": "LF",
+        "qty": 121.63,
+        "unit_price": 0.66
+      },
+      {
+        "code": "PNT-WAL",
+        "description": "Paint walls, two coats",
+        "unit": "SF",
+        "qty": 1185.19,
+        "unit_price": 1.06
+      },
+      {
+        "code": "FLR-RMV",
+        "description": "Remove carpet and pad",
+        "unit": "SF",
+        "qty": 499.99,
+        "unit_price": 0.54
+      },
+      {
+        "code": "FLR-UND",
+        "description": "Install underlayment",
+        "unit": "SF",
+        "qty": 1042.6,
+        "unit_price": 1.06
+      }
+    ],
+    "ground_truth": {
+      "discrepancies": [
+        {
+          "code": "CON-MOV",
+          "type": "quantity",
+          "contractor_amount": 255.52,
+          "adjuster_amount": 191.64,
+          "difference": 63.88
+        },
+        {
+          "code": "DMP-HAL",
+          "type": "missing",
+          "contractor_amount": 216.72,
+          "adjuster_amount": 0.0,
+          "difference": 216.72
+        },
+        {
+          "code": "DOR-CAS",
+          "type": "price",
+          "contractor_amount": 174.3,
+          "adjuster_amount": 144.7,
+          "difference": 29.6
+        },
+        {
+          "code": "DRY-RMV",
+          "type": "quantity",
+          "contractor_amount": 121.49,
+          "adjuster_amount": 58.19,
+          "difference": 63.3
+        },
+        {
+          "code": "ELC-OUT",
+          "type": "price",
+          "contractor_amount": 72.4,
+          "adjuster_amount": 61.4,
+          "difference": 11.0
+        },
+        {
+          "code": "FLR-LVP",
+          "type": "missing",
+          "contractor_amount": 8058.89,
+          "adjuster_amount": 0.0,
+          "difference": 8058.89
+        },
+        {
+          "code": "WTR-AMV",
+          "type": "quantity",
+          "contractor_amount": 1440.5,
+          "adjuster_amount": 670.0,
+          "difference": 770.5
+        },
+        {
+          "code": "WTR-MON",
+          "type": "missing",
+          "contractor_amount": 184.47,
+          "adjuster_amount": 0.0,
+          "difference": 184.47
+        }
+      ],
+      "total_difference": 9398.36
+    }
+  }
+]

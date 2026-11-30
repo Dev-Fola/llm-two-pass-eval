@@ -1,0 +1,7 @@
+{
+  "text": "{\n  \"discrepancies\": [\n    {\n      \"code\": \"WTR-ANT\",\n      \"type\": \"adjuster_only\",\n      \"contractor_amount\": 190.97,\n      \"adjuster_amount\": 0,\n      \"difference\": 190.97\n    },\n    {\n      \"code\": \"WTR-MON\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 230.92,\n      \"adjuster_amount\": 115.46,\n      \"difference\": 115.46\n    },\n    {\n      \"code\": \"FLR-RMV\",\n      \"type\": \"adjuster_only\",\n      \"contractor_amount\": 132.93,\n      \"adjuster_amount\": 0,\n      \"difference\": 132.93\n    },\n    {\n      \"code\": \"DRY-TXT\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 643.84,\n      \"adjuster_amount\": 468.68,\n      \"difference\": 175.16\n    }\n  ],\n  \"total_difference\": 614.52\n}",
+  "latency_s": 1.21,
+  "input_tokens": 1069,
+  "output_tokens": 302,
+  "model": "gemini-3.1-flash-lite"
+}

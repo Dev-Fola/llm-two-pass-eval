@@ -1,0 +1,7 @@
+{
+  "text": "{\n  \"discrepancies\": [\n    {\n      \"code\": \"DMP-HAL\",\n      \"type\": \"missing (in contractor estimate only)\",\n      \"contractor_amount\": 407.42,\n      \"adjuster_amount\": 0,\n      \"difference\": 407.42\n    },\n    {\n      \"code\": \"CLN-FIN\",\n      \"type\": \"missing (in contractor estimate only)\",\n      \"contractor_amount\": 143.28,\n      \"adjuster_amount\": 0,\n      \"difference\": 143.28\n    },\n    {\n      \"code\": \"CAB-DTC\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 925.87,\n      \"adjuster_amount\": 670.23,\n      \"difference\": 255.64\n    }\n  ],\n  \"total_difference\": 806.34\n}",
+  "latency_s": 5.01,
+  "input_tokens": 1652,
+  "output_tokens": 236,
+  "model": "gemini-3.1-flash-lite"
+}

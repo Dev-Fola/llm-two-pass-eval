@@ -1,0 +1,7 @@
+{
+  "text": "{\n  \"discrepancies\": [\n    {\n      \"code\": \"BSB-INS\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 934.6456,\n      \"adjuster_amount\": 727.5912,\n      \"difference\": 207.0544\n    },\n    {\n      \"code\": \"INS-RMV\",\n      \"type\": \"adjuster_only\",\n      \"contractor_amount\": 222.1377,\n      \"adjuster_amount\": 0,\n      \"difference\": 222.1377\n    },\n    {\n      \"code\": \"CLN-FIN\",\n      \"type\": \"price\",\n      \"contractor_amount\": 305.6816,\n      \"adjuster_amount\": 251.0956,\n      \"difference\": 54.586\n    },\n    {\n      \"code\": \"PNT-WAL\",\n      \"type\": \"adjuster_only\",\n      \"contractor_amount\": 858.812,\n      \"adjuster_amount\": 0,\n      \"difference\": 858.812\n    },\n    {\n      \"code\": \"INS-BAT\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 289.4559,\n      \"adjuster_amount\": 153.52,\n      \"difference\": 135.9359\n    }\n  ],\n  \"total_difference\": 1478.526\n}",
+  "latency_s": 34.23,
+  "input_tokens": 1378,
+  "output_tokens": 391,
+  "model": "gemini-3.1-flash-lite"
+}

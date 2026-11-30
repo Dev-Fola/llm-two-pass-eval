@@ -1,0 +1,7 @@
+{
+  "text": "{\n  \"discrepancies\": [\n    {\n      \"code\": \"BSB-RMV\",\n      \"type\": \"price\",\n      \"contractor_amount\": 181.47,\n      \"adjuster_amount\": 129.62,\n      \"difference\": 51.85\n    },\n    {\n      \"code\": \"CON-MOV\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 306.3,\n      \"adjuster_amount\": 183.78,\n      \"difference\": 122.52\n    },\n    {\n      \"code\": \"INS-BAT\",\n      \"type\": \"price\",\n      \"contractor_amount\": 538.31,\n      \"adjuster_amount\": 446.03,\n      \"difference\": 92.28\n    },\n    {\n      \"code\": \"WTR-EXT\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 366.89,\n      \"adjuster_amount\": 167.88,\n      \"difference\": 199.01\n    },\n    {\n      \"code\": \"DRY-RMV\",\n      \"type\": \"missing (in contractor estimate only)\",\n      \"contractor_amount\": 536.94,\n      \"adjuster_amount\": 0,\n      \"difference\": 536.94\n    },\n    {\n      \"code\": \"ELC-OUT\",\n      \"type\": \"missing (in contractor estimate only)\",\n      \"contractor_amount\": 244.2,\n      \"adjuster_amount\": 0,\n      \"difference\": 244.2\n    }\n  ],\n  \"total_difference\": 1246.8\n}",
+  "latency_s": 4.08,
+  "input_tokens": 1180,
+  "output_tokens": 438,
+  "model": "gemini-3.1-flash-lite"
+}

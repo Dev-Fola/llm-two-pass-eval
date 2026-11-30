@@ -1,0 +1,7 @@
+{
+  "text": "{\n  \"discrepancies\": [\n    {\n      \"code\": \"BSB-INS\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 364.195,\n      \"adjuster_amount\": 290.55,\n      \"difference\": 73.645\n    },\n    {\n      \"code\": \"CAB-DTC\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 307.152,\n      \"adjuster_amount\": 158.79,\n      \"difference\": 148.362\n    },\n    {\n      \"code\": \"FLR-UND\",\n      \"type\": \"price\",\n      \"contractor_amount\": 1069.416,\n      \"adjuster_amount\": 821.866,\n      \"difference\": 247.55\n    },\n    {\n      \"code\": \"WTR-AMV\",\n      \"type\": \"price\",\n      \"contractor_amount\": 1209.24,\n      \"adjuster_amount\": 986.76,\n      \"difference\": 222.48\n    },\n    {\n      \"code\": \"FLR-LVP\",\n      \"type\": \"adjuster_only\",\n      \"contractor_amount\": 4585.273,\n      \"adjuster_amount\": 0,\n      \"difference\": 4585.273\n    },\n    {\n      \"code\": \"CLN-FIN\",\n      \"type\": \"adjuster_only\",\n      \"contractor_amount\": 205.49,\n      \"adjuster_amount\": 0,\n      \"difference\": 205.49\n    }\n  ],\n  \"total_difference\": 5482.8\n}",
+  "latency_s": 1.44,
+  "input_tokens": 1675,
+  "output_tokens": 451,
+  "model": "gemini-3.1-flash-lite"
+}

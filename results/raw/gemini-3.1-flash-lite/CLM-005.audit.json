@@ -1,0 +1,7 @@
+{
+  "text": "{\n  \"discrepancies\": [\n    {\n      \"code\": \"CAB-DTC\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 408.578,\n      \"adjuster_amount\": 341.204,\n      \"difference\": 67.374\n    },\n    {\n      \"code\": \"BSB-RMV\",\n      \"type\": \"adjuster_only\",\n      \"contractor_amount\": 158.6706,\n      \"adjuster_amount\": 0,\n      \"difference\": 158.6706\n    },\n    {\n      \"code\": \"INS-BAT\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 126.9555,\n      \"adjuster_amount\": 89.835,\n      \"difference\": 37.1205\n    },\n    {\n      \"code\": \"CON-MOV\",\n      \"type\": \"price\",\n      \"contractor_amount\": 501.44,\n      \"adjuster_amount\": 402.8,\n      \"difference\": 98.64\n    },\n    {\n      \"code\": \"WTR-AMV\",\n      \"type\": \"price\",\n      \"contractor_amount\": 1703.35,\n      \"adjuster_amount\": 1246.3,\n      \"difference\": 457.05\n    },\n    {\n      \"code\": \"CLN-FIN\",\n      \"type\": \"adjuster_only\",\n      \"contractor_amount\": 167.2461,\n      \"adjuster_amount\": 0,\n      \"difference\": 167.2461\n    }\n  ],\n  \"total_difference\": 986.1012\n}",
+  "latency_s": 1.43,
+  "input_tokens": 1594,
+  "output_tokens": 452,
+  "model": "gemini-3.1-flash-lite"
+}

@@ -1,0 +1,7 @@
+{
+  "text": "{\n  \"discrepancies\": [\n    {\n      \"code\": \"PNT-TRM\",\n      \"type\": \"adjuster_only\",\n      \"contractor_amount\": 370.96,\n      \"adjuster_amount\": 0,\n      \"difference\": 370.96\n    },\n    {\n      \"code\": \"DMP-HAL\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 588.36,\n      \"adjuster_amount\": 392.24,\n      \"difference\": 196.12\n    },\n    {\n      \"code\": \"CAB-DTC\",\n      \"type\": \"price\",\n      \"contractor_amount\": 1072.98,\n      \"adjuster_amount\": 832.11,\n      \"difference\": 240.87\n    },\n    {\n      \"code\": \"BSB-RMV\",\n      \"type\": \"adjuster_only\",\n      \"contractor_amount\": 56.48,\n      \"adjuster_amount\": 0,\n      \"difference\": 56.48\n    },\n    {\n      \"code\": \"CLN-FIN\",\n      \"type\": \"adjuster_only\",\n      \"contractor_amount\": 262.15,\n      \"adjuster_amount\": 0,\n      \"difference\": 262.15\n    }\n  ],\n  \"total_difference\": 1126.58\n}",
+  "latency_s": 3.83,
+  "input_tokens": 965,
+  "output_tokens": 369,
+  "model": "gemini-3.1-flash-lite"
+}

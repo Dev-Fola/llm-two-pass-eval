@@ -1,0 +1,7 @@
+{
+  "text": "{\n  \"discrepancies\": [\n    {\n      \"code\": \"CAB-DTC\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 869.06,\n      \"adjuster_amount\": 708.82,\n      \"difference\": 160.24\n    },\n    {\n      \"code\": \"DOR-CAS\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 168.89,\n      \"adjuster_amount\": 129.34,\n      \"difference\": 39.55\n    },\n    {\n      \"code\": \"DMP-HAL\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 573.9,\n      \"adjuster_amount\": 382.6,\n      \"difference\": 191.3\n    },\n    {\n      \"code\": \"EQP-DEC\",\n      \"type\": \"adjuster_only\",\n      \"contractor_amount\": 0,\n      \"adjuster_amount\": 80.48,\n      \"difference\": -80.48\n    }\n  ],\n  \"total_difference\": 310.61\n}",
+  "latency_s": 3.58,
+  "input_tokens": 1149,
+  "output_tokens": 297,
+  "model": "gemini-3.1-flash-lite"
+}
