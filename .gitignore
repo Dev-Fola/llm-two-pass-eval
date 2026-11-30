@@ -4,3 +4,6 @@ __pycache__/
 .pytest_cache/
 results-mock/
 _to_delete/
+
+# Streamlit local secrets (never commit)
+.streamlit/secrets.toml

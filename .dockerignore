@@ -1,0 +1,10 @@
+.env
+.git
+.github
+.streamlit
+dashboard
+__pycache__
+*.pyc
+.pytest_cache
+results-mock
+_to_delete
