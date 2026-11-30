@@ -2,6 +2,10 @@
 
 An evaluation of the **draft-then-audit** pattern for LLM document analysis.
 
+[![tests](https://github.com/Dev-Fola/llm-two-pass-eval/actions/workflows/tests.yml/badge.svg)](https://github.com/Dev-Fola/llm-two-pass-eval/actions/workflows/tests.yml)
+
+**Live dashboard:** _link goes here after deploying to Streamlit Community Cloud_. Filter by claim and see what the audit fixed and what it broke.
+
 In a product I built for insurance claims, one model call drafts an analysis and a second call audits it before anything reaches a customer. The audit doubles the cost per claim. This project measures whether it's worth it, on a task where the correct answer is known exactly.
 
 ## Results
@@ -90,10 +94,44 @@ Free-tier limits are low and models sometimes return "high demand" errors, so ca
 
 ```bash
 python src/variants.py   # re-score with totals computed in code (no API calls)
-python -m pytest -q       # tests for the generator, the scorer, and an end-to-end mock run
+python -m pytest -q       # generator, scorer, end-to-end mock run, and dashboard (needs dashboard/requirements.txt; skipped otherwise)
 ```
 
-## Project layout
+## Dashboard
+
+`dashboard/app.py` is a Streamlit app that reads `results/results.csv` (and the cached raw responses, if present) and shows:
+- headline accuracy, token cost and model time for both conditions
+- the single vs two-pass comparison chart and table
+- the "total added up in code" variant
+- every claim side by side, labelled by what the audit did (fixed it, broke it, or no change)
+- any single claim's scores and the model's raw report
+
+Sidebar filters narrow everything to the claims or outcomes you pick. Its numbers are computed with the same definitions as `src/report.py`, and a test checks they match `SUMMARY.md` and `VARIANTS.md`.
+
+```bash
+pip install -r dashboard/requirements.txt
+streamlit run dashboard/app.py
+```
+
+## Run it in Docker
+
+The image holds the code, data and cached results, with no API key inside.
+
+```bash
+docker build -t llm-two-pass-eval .
+docker run --rm llm-two-pass-eval --mock                 # offline, no key, no cost
+docker run --rm -e GEMINI_API_KEY=your_key \
+  -v "$(pwd)/results:/app/results" llm-two-pass-eval      # real run; results land in your folder
+```
+
+Arguments after the image name go straight to `src/run_eval.py` (`--limit 3`, `--model <id>` and so on).
+
+## Continuous integration
+
+`.github/workflows/tests.yml` runs on every push and pull request:
+- **pytest** on Python 3.11 and 3.12: the generator, the scorer, an end-to-end mock run, and the dashboard (its numbers and a headless render of the app). No API key needed.
+- **Docker:** builds the image and runs the offline eval inside it.
+
 
 ```
 src/generate_claims.py   synthetic claims + exact ground truth
@@ -103,7 +141,11 @@ src/scoring.py           compares a report to the ground truth
 src/run_eval.py          runs both conditions with caching and resume
 src/report.py            SUMMARY.md and comparison chart
 src/variants.py          re-scores cached responses with totals computed in code
+dashboard/app.py         Streamlit dashboard
+dashboard/data.py        dashboard data loading and summaries (tested)
 tests/                   pytest suite
+Dockerfile               runs the eval in a container
+.github/workflows/       CI: tests on every push, Docker build check
 ```
 
 ## Limitations
