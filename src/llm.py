@@ -28,6 +28,7 @@ class GeminiClient:
             raise LLMError("GEMINI_API_KEY is not set. Copy .env.example to .env and add your key.")
         self.model = model or os.environ.get("GEMINI_MODEL", GEMINI_DEFAULT_MODEL)
         self.json_mode = True  # turned off automatically for models that reject it
+        self.timeout = 300.0  # seconds per call; larger models on a busy free tier can be slow
         self.min_interval = min_interval  # seconds between calls, to respect free-tier limits
         self.max_retries = max_retries
         self._last_call = 0.0
@@ -54,9 +55,18 @@ class GeminiClient:
             body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}], "generationConfig": config}
             start = time.time()
             print(f"  calling {self.model}...", flush=True)
-            r = requests.post(url, headers=self._headers(), json=body, timeout=180)
+            try:
+                r = requests.post(url, headers=self._headers(), json=body, timeout=self.timeout)
+            except (requests.Timeout, requests.ConnectionError) as e:
+                # A slow or dropped response is usually the same overload as a 503: wait and retry
+                self._last_call = time.time()
+                kind = "no answer within %.0fs" % self.timeout if isinstance(e, requests.Timeout) else "connection dropped"
+                print(f"  {kind}; waiting {delay:.0f}s, retry {attempt + 1}/{self.max_retries}", flush=True)
+                time.sleep(delay)
+                delay = min(delay * 2, 120)
+                continue
             self._last_call = time.time()
-            if r.status_code in (429, 500, 503):
+            if r.status_code in (429, 500, 502, 503, 504):
                 reason = "rate limit or quota reached" if r.status_code == 429 else "Gemini server busy"
                 print(f"  {reason} (HTTP {r.status_code}); waiting {delay:.0f}s, retry {attempt + 1}/{self.max_retries}"
                       f"\n  detail: {r.text[:200].strip()}", flush=True)
@@ -86,7 +96,8 @@ class GeminiClient:
                 "output_tokens": usage.get("candidatesTokenCount", 0),
                 "model": self.model,
             }
-        raise LLMError(f"Gave up after {self.max_retries} retries (rate limited or server errors).")
+        raise LLMError(f"Gave up after {self.max_retries} retries (rate limits, timeouts or server errors). "
+                       "Run the same command again later; finished claims are kept.")
 
 
 class OllamaClient:

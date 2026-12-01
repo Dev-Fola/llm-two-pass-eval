@@ -206,3 +206,29 @@ def test_comparison_includes_gemini_api_models(tmp_path):
     section = update_summary(results)
     assert "gemma-4-31b-it<br>(Gemini API free tier)" in section
     assert "Second model: not run yet" not in section
+
+
+def test_gemini_retries_after_timeout(monkeypatch):
+    import llm
+    import requests as rq
+
+    calls = []
+
+    class Ok:
+        status_code = 200
+        text = ""
+
+        def json(self):
+            return {"candidates": [{"content": {"parts": [{"text": '{"discrepancies": []}'}]}}]}
+
+    def fake_post(*a, **kw):
+        calls.append(kw["timeout"])
+        if len(calls) == 1:
+            raise rq.ReadTimeout("slow")
+        return Ok()
+
+    monkeypatch.setattr(llm.requests, "post", fake_post)
+    monkeypatch.setattr(llm.time, "sleep", lambda s: None)
+    c = llm.GeminiClient(api_key="test", model="gemma-4-31b-it", min_interval=0)
+    assert c.generate("prompt")["text"] == '{"discrepancies": []}'
+    assert len(calls) == 2
