@@ -11,7 +11,8 @@ Raw model responses are cached in results/raw/, so an interrupted run
 (for example, after hitting a free-tier daily limit) resumes where it stopped.
 
 Providers: Gemini free tier (default), a local model through Ollama
-(--provider ollama), or the offline mock (--mock). Each local model's results
+(--provider ollama), an open model on Groq's free tier (--provider groq),
+or the offline mock (--mock). Each local model's results
 go to their own folder, results/ollama-<model>/, and the model comparison in
 results/SUMMARY.md is refreshed after every run.
 """
@@ -27,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from compare_models import safe_name  # noqa: E402
-from llm import GEMINI_DEFAULT_MODEL, GeminiClient, LLMError, MockClient, OllamaClient  # noqa: E402
+from llm import GEMINI_DEFAULT_MODEL, GeminiClient, GroqClient, LLMError, MockClient, OllamaClient  # noqa: E402
 from prompts import audit_prompt, draft_prompt  # noqa: E402
 from scoring import parse_report, score  # noqa: E402
 
@@ -48,8 +49,8 @@ def default_out(provider: str, model: str, mock: bool = False) -> Path:
     gets its own folder so runs never overwrite each other."""
     if mock:
         return ROOT / "results-mock"
-    if provider == "ollama":
-        return ROOT / "results" / f"ollama-{safe_name(model)}"
+    if provider in ("ollama", "groq"):
+        return ROOT / "results" / f"{provider}-{safe_name(model)}"
     if model != GEMINI_DEFAULT_MODEL:
         return ROOT / "results" / f"gemini-{safe_name(model)}"
     return ROOT / "results"
@@ -69,10 +70,10 @@ def main() -> None:
     ap.add_argument("--claims", default=str(ROOT / "data" / "claims.json"))
     ap.add_argument("--limit", type=int, default=None, help="Only run the first N claims")
     ap.add_argument("--mock", action="store_true", help="Use the offline mock model (no API key, no cost)")
-    ap.add_argument("--provider", choices=["gemini", "ollama"], default="gemini",
-                    help="gemini (free tier, needs GEMINI_API_KEY) or ollama (local model, no key)")
+    ap.add_argument("--provider", choices=["gemini", "groq", "ollama"], default="gemini",
+                    help="gemini (free tier, GEMINI_API_KEY), groq (free tier, GROQ_API_KEY) or ollama (local, no key)")
     ap.add_argument("--model", default=None,
-                    help="Model id, e.g. gemma-4-31b-it (Gemini default: gemini-3.1-flash-lite; Ollama default: qwen2.5:7b)")
+                    help="Model id (defaults: Gemini gemini-3.1-flash-lite, Groq openai/gpt-oss-120b, Ollama qwen2.5:7b)")
     ap.add_argument("--num-ctx", type=int, default=8192, help="Ollama context window in tokens")
     ap.add_argument("--list-models", action="store_true", help="Print the models this provider can use")
     ap.add_argument("--out", default=None, help="Results folder (default results/ or results-mock/)")
@@ -89,6 +90,8 @@ def main() -> None:
         try:
             if args.provider == "ollama":
                 client = OllamaClient(model=args.model, num_ctx=args.num_ctx)
+            elif args.provider == "groq":
+                client = GroqClient(model=args.model)
             else:
                 client = GeminiClient(model=args.model)
             if args.list_models:

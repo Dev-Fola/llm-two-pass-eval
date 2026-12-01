@@ -32,12 +32,14 @@ def safe_name(model: str) -> str:
 def list_runs(results_dir: Path = RESULTS_DIR) -> dict[str, Path]:
     """Every model with results: results/ (original Gemini run), results/gemini-*/, results/ollama-*/."""
     runs = {}
-    dirs = [results_dir] + sorted(results_dir.glob("gemini-*")) + sorted(results_dir.glob("ollama-*"))
+    dirs = [results_dir] + [d for p in ("gemini-*", "groq-*", "ollama-*")
+                            for d in sorted(results_dir.glob(p)) if d.is_dir()]
     for d in dirs:
         f = d / "results.csv"
         if f.exists():
             model = pd.read_csv(f, usecols=["model"])["model"].iloc[0]
-            where = "local, Ollama" if d.name.startswith("ollama-") else "Gemini free tier"
+            where = ("local, Ollama" if d.name.startswith("ollama-") else
+                     "Groq free tier" if d.name.startswith("groq-") else "Gemini free tier")
             runs[f"{model} ({where})"] = d
     return runs
 

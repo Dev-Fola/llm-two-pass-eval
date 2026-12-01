@@ -10,6 +10,8 @@ import requests
 
 GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta"
 GEMINI_DEFAULT_MODEL = "gemini-3.1-flash-lite"
+GROQ_BASE = "https://api.groq.com/openai/v1"
+GROQ_DEFAULT_MODEL = "openai/gpt-oss-120b"
 OLLAMA_DEFAULT_HOST = "http://localhost:11434"
 OLLAMA_DEFAULT_MODEL = "qwen2.5:7b"
 
@@ -98,6 +100,98 @@ class GeminiClient:
             }
         raise LLMError(f"Gave up after {self.max_retries} retries (rate limits, timeouts or server errors). "
                        "Run the same command again later; finished claims are kept.")
+
+
+class GroqClient:
+    """Calls an open model on Groq's free tier (https://console.groq.com) through its OpenAI-compatible API.
+
+    Same settings as the Gemini run: temperature 0 and JSON output. For gpt-oss models, reasoning
+    effort is set to low so each call stays well inside the free tier's tokens-per-minute limit.
+    """
+
+    def __init__(self, api_key: str | None = None, model: str | None = None,
+                 min_interval: float = 3.0, max_retries: int = 6):
+        self.api_key = api_key or os.environ.get("GROQ_API_KEY")
+        if not self.api_key:
+            raise LLMError("GROQ_API_KEY is not set. Create a free key at console.groq.com "
+                           "(API Keys) and add a line GROQ_API_KEY=your_key to your .env file.")
+        self.model = model or os.environ.get("GROQ_MODEL", GROQ_DEFAULT_MODEL)
+        self.json_mode = True
+        self.timeout = 300.0
+        self.min_interval = min_interval
+        self.max_retries = max_retries
+        self._last_call = 0.0
+
+    def _headers(self) -> dict:
+        return {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"}
+
+    def list_models(self) -> list[str]:
+        r = requests.get(f"{GROQ_BASE}/models", headers=self._headers(), timeout=30)
+        if r.status_code != 200:
+            raise LLMError(f"Groq returned {r.status_code}: {r.text[:300]}")
+        return sorted(m["id"] for m in r.json().get("data", []))
+
+    def generate(self, prompt: str) -> dict:
+        delay = 10.0
+        for attempt in range(self.max_retries):
+            wait = self.min_interval - (time.time() - self._last_call)
+            if wait > 0:
+                time.sleep(wait)
+            body = {"model": self.model, "messages": [{"role": "user", "content": prompt}],
+                    "temperature": 0}
+            if self.json_mode:
+                body["response_format"] = {"type": "json_object"}
+            if "gpt-oss" in self.model:
+                body["reasoning_effort"] = "low"
+            start = time.time()
+            print(f"  calling {self.model} on Groq...", flush=True)
+            try:
+                r = requests.post(f"{GROQ_BASE}/chat/completions", headers=self._headers(),
+                                  json=body, timeout=self.timeout)
+            except (requests.Timeout, requests.ConnectionError):
+                self._last_call = time.time()
+                print(f"  no answer or connection dropped; waiting {delay:.0f}s, "
+                      f"retry {attempt + 1}/{self.max_retries}", flush=True)
+                time.sleep(delay)
+                delay = min(delay * 2, 120)
+                continue
+            self._last_call = time.time()
+            if r.status_code in (429, 500, 502, 503, 504):
+                try:
+                    pause = float(r.headers.get("retry-after", delay))
+                except ValueError:
+                    pause = delay
+                pause = min(max(pause, 1.0), 120)
+                reason = "rate limit reached" if r.status_code == 429 else "Groq server busy"
+                print(f"  {reason} (HTTP {r.status_code}); waiting {pause:.0f}s, "
+                      f"retry {attempt + 1}/{self.max_retries}\n  detail: {r.text[:200].strip()}", flush=True)
+                time.sleep(pause)
+                delay = min(delay * 2, 120)
+                continue
+            if r.status_code == 400 and self.json_mode and ("json" in r.text.lower()
+                                                            or "response_format" in r.text):
+                # JSON mode can be refused (unsupported, or the output failed its JSON check).
+                # The prompt already asks for JSON only and the scorer is lenient, so retry without it.
+                print(f"  JSON mode refused ({r.text[:120].strip()}); continuing without it", flush=True)
+                self.json_mode = False
+                continue
+            if r.status_code != 200:
+                raise LLMError(f"Groq returned {r.status_code}: {r.text[:300]}")
+            data = r.json()
+            try:
+                text = data["choices"][0]["message"]["content"] or ""
+            except (KeyError, IndexError, TypeError) as e:
+                raise LLMError(f"Unexpected response shape: {str(data)[:300]}") from e
+            usage = data.get("usage", {})
+            return {
+                "text": text,
+                "latency_s": round(time.time() - start, 2),
+                "input_tokens": usage.get("prompt_tokens", 0),
+                "output_tokens": usage.get("completion_tokens", 0),
+                "model": self.model,
+            }
+        raise LLMError(f"Gave up after {self.max_retries} retries (rate limits, timeouts or server "
+                       "errors). Run the same command again later; finished claims are kept.")
 
 
 class OllamaClient:

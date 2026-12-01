@@ -26,7 +26,7 @@ Model: `gemini-3.1-flash-lite` (free tier) · 25 claims · 139 planted discrepan
 | Tokens per claim | 1,582 | 3,609 (2.3x) |
 | Model time per claim | 6.7 s | 18.5 s |
 
-**More models:** the same claims can be run through Gemma, Google's open model, on the same free API key, or through a local model with [Ollama](#second-model-a-local-model-through-ollama). `results/SUMMARY.md` has a model-by-model comparison that gains a column for each model run.
+**More models:** the same claims can be run through an open model on Groq's free tier, Gemma on the same Gemini key, or a local model with [Ollama](#second-model-a-local-model-through-ollama). `results/SUMMARY.md` has a model-by-model comparison that gains a column for each model run.
 
 Full output: [`results/SUMMARY.md`](results/SUMMARY.md), [`results/VARIANTS.md`](results/VARIANTS.md), per-claim scores in [`results/results.csv`](results/results.csv), and every raw model response in `results/raw/`.
 
@@ -99,9 +99,24 @@ python src/variants.py   # re-score with totals computed in code (no API calls)
 python -m pytest -q       # generator, scorer, end-to-end mock run, and dashboard (needs dashboard/requirements.txt; skipped otherwise)
 ```
 
-## Second model: Gemma on the same free key
+## Second model: an open model on Groq (free)
 
-Gemma is Google's open-weights model family, and the Gemini API serves it on the free tier, so it uses the key you already have:
+[Groq](https://console.groq.com) hosts open-weights models on a free tier with no credit card. The default is `openai/gpt-oss-120b`, OpenAI's open-weights model; its free limits are well above what 25 claims need.
+
+1. Sign up at console.groq.com, open **API Keys**, create a key.
+2. Add a line to your `.env`: `GROQ_API_KEY=your_key`
+3. Run:
+   ```bash
+   python src/run_eval.py --provider groq --limit 3   # quick check
+   python src/run_eval.py --provider groq             # all 25 claims
+   python src/run_eval.py --provider groq --list-models
+   ```
+
+Results go to `results/groq-<model>/` and the comparison updates automatically. Settings match the Gemini run (temperature 0, JSON output); for gpt-oss models the reasoning effort is set to low so each call stays inside the free tokens-per-minute limit.
+
+## Gemma on the same free Gemini key
+
+Gemma is Google's open-weights model family, and the Gemini API serves it on the free tier, so it uses the key you already have. In practice the free Gemma service is often overloaded (minutes per answer, frequent 503s), so Groq is the more reliable free option:
 
 ```bash
 python src/run_eval.py --model gemma-4-31b-it --limit 3   # quick check
@@ -198,7 +213,7 @@ On Linux, also add `--add-host=host.docker.internal:host-gateway`.
 ```
 src/generate_claims.py   synthetic claims + exact ground truth
 src/prompts.py           drafter and auditor prompts
-src/llm.py               Gemini REST client (rate limiting, retries), Ollama client, offline mock
+src/llm.py               Gemini, Groq and Ollama clients (rate limiting, retries), offline mock
 src/scoring.py           compares a report to the ground truth
 src/run_eval.py          runs both conditions with caching and resume
 src/report.py            SUMMARY.md and comparison chart

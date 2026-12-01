@@ -1,7 +1,7 @@
 """Compare every model that has been run, and write the comparison into results/SUMMARY.md.
 
 Looks for results/results.csv (the original Gemini run), results/gemini-*/results.csv (other
-models on the Gemini API, such as Gemma) and results/ollama-*/results.csv (local models),
+models on the Gemini API, such as Gemma) and results/groq-*/results.csv (open models on Groq) and results/ollama-*/results.csv (local models),
 scores each one the same way, and replaces the "Model comparison" section of SUMMARY.md.
 Run it on its own after copying results in, or let run_eval.py call it after every run:
 
@@ -22,18 +22,26 @@ from scoring import parse_report, score  # noqa: E402
 START = "<!-- model-comparison:start -->"
 END = "<!-- model-comparison:end -->"
 OLLAMA_CMD = "python src/run_eval.py --provider ollama --model qwen2.5:7b"
-GEMMA_CMD = "python src/run_eval.py --model gemma-4-31b-it"
+GROQ_CMD = "python src/run_eval.py --provider groq"
 
 
 def safe_name(model: str) -> str:
     return "".join(c if c.isalnum() or c in "-._" else "-" for c in model)
 
 
+def where_label(folder: str) -> str:
+    if folder.startswith("ollama-"):
+        return "Ollama, on my machine"
+    if folder.startswith("groq-"):
+        return "Groq free tier"
+    return "Gemini API free tier"
+
+
 def find_runs(results_dir: Path) -> list[Path]:
     runs = []
     if (results_dir / "results.csv").exists():
         runs.append(results_dir)
-    for pattern in ("gemini-*", "ollama-*"):
+    for pattern in ("gemini-*", "groq-*", "ollama-*"):
         runs += sorted(p for p in results_dir.glob(pattern) if p.is_dir() and (p / "results.csv").exists())
     return runs
 
@@ -79,7 +87,7 @@ def collect(results_dir: Path) -> list[dict]:
         fixed, broken = audit_effect(rows)
         models.append({
             "model": s["single_pass"]["model"],
-            "where": "Ollama, on my machine" if run.name.startswith("ollama-") else "Gemini API free tier",
+            "where": where_label(run.name),
             "sp": s["single_pass"], "tp": s["two_pass"],
             "code": code_total_perfect(run, rows, claims),
             "fixed": fixed, "broken": broken,
@@ -129,7 +137,7 @@ def render(models: list[dict]) -> str:
     lines.append("")
     if len(models) == 1:
         lines.append("**Second model: not run yet.** To add one for free, run "
-                     f"`{GEMMA_CMD}` (Gemma on the Gemini API free tier) or `{OLLAMA_CMD}` "
+                     f"`{GROQ_CMD}` (an open model on Groq's free tier) or `{OLLAMA_CMD}` "
                      "(a local model through Ollama; setup in the README). "
                      "This table gains a column automatically.")
     elif not has_local:

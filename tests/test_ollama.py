@@ -232,3 +232,68 @@ def test_gemini_retries_after_timeout(monkeypatch):
     c = llm.GeminiClient(api_key="test", model="gemma-4-31b-it", min_interval=0)
     assert c.generate("prompt")["text"] == '{"discrepancies": []}'
     assert len(calls) == 2
+
+
+class FakeGroq(BaseHTTPRequestHandler):
+    """OpenAI-compatible chat endpoint: rate-limits the first call, then answers."""
+    bodies = []
+
+    def log_message(self, *a):
+        pass
+
+    def _send(self, code, payload, headers=None):
+        out = json.dumps(payload).encode()
+        self.send_response(code)
+        for k, v in (headers or {}).items():
+            self.send_header(k, v)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(out)))
+        self.end_headers()
+        self.wfile.write(out)
+
+    def do_GET(self):
+        self._send(200, {"data": [{"id": "openai/gpt-oss-120b"}, {"id": "llama-3.3-70b-versatile"}]})
+
+    def do_POST(self):
+        body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        FakeGroq.bodies.append(body)
+        if len(FakeGroq.bodies) == 1:
+            return self._send(429, {"error": {"message": "Rate limit reached"}}, {"retry-after": "1"})
+        self._send(200, {"choices": [{"message": {"content": '{"discrepancies": []}'}}],
+                         "usage": {"prompt_tokens": 1200, "completion_tokens": 300}})
+
+
+def test_groq_client(monkeypatch):
+    import llm
+
+    FakeGroq.bodies = []
+    httpd = HTTPServer(("127.0.0.1", 0), FakeGroq)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    monkeypatch.setattr(llm, "GROQ_BASE", f"http://127.0.0.1:{httpd.server_port}")
+    monkeypatch.setattr(llm.time, "sleep", lambda s: None)
+    try:
+        c = llm.GroqClient(api_key="test", min_interval=0)
+        assert c.list_models() == ["llama-3.3-70b-versatile", "openai/gpt-oss-120b"]
+        result = c.generate("Return JSON")
+    finally:
+        httpd.shutdown()
+    body = FakeGroq.bodies[-1]
+    assert len(FakeGroq.bodies) == 2                      # retried after the 429
+    assert body["model"] == "openai/gpt-oss-120b" and body["temperature"] == 0
+    assert body["response_format"] == {"type": "json_object"}
+    assert body["reasoning_effort"] == "low"
+    assert result["input_tokens"] == 1200 and result["output_tokens"] == 300
+
+
+def test_groq_needs_key(monkeypatch):
+    import llm
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    with pytest.raises(LLMError, match="console.groq.com"):
+        llm.GroqClient()
+
+
+def test_groq_results_folder_and_label(tmp_path):
+    from compare_models import where_label
+    from run_eval import default_out
+    assert default_out("groq", "openai/gpt-oss-120b") == ROOT / "results" / "groq-openai-gpt-oss-120b"
+    assert where_label("groq-openai-gpt-oss-120b") == "Groq free tier"
