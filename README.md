@@ -119,6 +119,10 @@ python src/variants.py   # re-score with totals computed in code (no API calls)
 python -m pytest -q       # generator, scorer, end-to-end mock run, and dashboard (needs dashboard/requirements.txt; skipped otherwise)
 ```
 
+## Program artifacts
+
+I also ran this as a program and wrote it up the way I would at work: charter, milestone plan, RAID log, two status reports (one from the week it went wrong), a ship decision and a retrospective. See [`program/`](program/).
+
 ## Second model: an open model on Groq (free)
 
 [Groq](https://console.groq.com) hosts open-weights models on a free tier with no credit card. The default is `openai/gpt-oss-120b`, OpenAI's open-weights model; its free limits are well above what 25 claims need.
