@@ -1,0 +1,7 @@
+{
+  "text": "{\n  \"discrepancies\": [\n    {\n      \"code\": \"CON-MOV\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 252.30,\n      \"adjuster_amount\": 100.92,\n      \"difference\": 151.38\n    },\n    {\n      \"code\": \"INS-BAT\",\n      \"type\": \"price\",\n      \"contractor_amount\": 325.53,\n      \"adjuster_amount\": 283.86,\n      \"difference\": 41.67\n    },\n    {\n      \"code\": \"CTN-MSK\",\n      \"type\": \"price\",\n      \"contractor_amount\": 190.18,\n      \"adjuster_amount\": 161.27,\n      \"difference\": 28.91\n    },\n    {\n      \"code\": \"BSB-RMV\",\n      \"type\": \"missing (in contractor estimate only)\",\n      \"contractor_amount\": 249.51,\n      \"adjuster_amount\": 0,\n      \"difference\": 249.51\n    }\n  ],\n  \"total_difference\": 471.47\n}",
+  "latency_s": 3.31,
+  "input_tokens": 1372,
+  "output_tokens": 1441,
+  "model": "openai/gpt-oss-120b"
+}

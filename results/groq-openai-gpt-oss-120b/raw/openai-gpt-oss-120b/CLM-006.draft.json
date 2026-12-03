@@ -1,0 +1,7 @@
+{
+  "text": "{\n  \"discrepancies\": [\n    {\n      \"code\": \"CAB-DTC\",\n      \"type\": \"missing\",\n      \"contractor_amount\": 658.30,\n      \"adjuster_amount\": 0,\n      \"difference\": 658.30\n    },\n    {\n      \"code\": \"PNT-TRM\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 564.17,\n      \"adjuster_amount\": 288.71,\n      \"difference\": 275.46\n    },\n    {\n      \"code\": \"FLR-RMV\",\n      \"type\": \"missing\",\n      \"contractor_amount\": 121.40,\n      \"adjuster_amount\": 0,\n      \"difference\": 121.40\n    },\n    {\n      \"code\": \"DRY-RMV\",\n      \"type\": \"missing\",\n      \"contractor_amount\": 249.31,\n      \"adjuster_amount\": 0,\n      \"difference\": 249.31\n    },\n    {\n      \"code\": \"FLR-LVP\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 5215.86,\n      \"adjuster_amount\": 3899.52,\n      \"difference\": 1316.34\n    }\n  ],\n  \"total_difference\": 2620.81\n}",
+  "latency_s": 1.71,
+  "input_tokens": 1143,
+  "output_tokens": 1247,
+  "model": "openai/gpt-oss-120b"
+}

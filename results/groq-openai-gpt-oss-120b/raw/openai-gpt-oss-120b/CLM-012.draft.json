@@ -1,0 +1,7 @@
+{
+  "text": "{\n  \"discrepancies\": [\n    {\n      \"code\": \"CLN-FIN\",\n      \"type\": \"price\",\n      \"contractor_amount\": 340.84,\n      \"adjuster_amount\": 301.51,\n      \"difference\": 39.33\n    },\n    {\n      \"code\": \"FLR-LVP\",\n      \"type\": \"price\",\n      \"contractor_amount\": 6337.75,\n      \"adjuster_amount\": 4810.01,\n      \"difference\": 1527.74\n    },\n    {\n      \"code\": \"CTN-MSK\",\n      \"type\": \"missing (in contractor estimate only)\",\n      \"contractor_amount\": 181.77,\n      \"adjuster_amount\": 0,\n      \"difference\": 181.77\n    },\n    {\n      \"code\": \"BSB-RMV\",\n      \"type\": \"missing (in contractor estimate only)\",\n      \"contractor_amount\": 64.13,\n      \"adjuster_amount\": 0,\n      \"difference\": 64.13\n    },\n    {\n      \"code\": \"PNT-TRM\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 168.28,\n      \"adjuster_amount\": 105.73,\n      \"difference\": 62.55\n    },\n    {\n      \"code\": \"WTR-MON\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 417.25,\n      \"adjuster_amount\": 250.35,\n      \"difference\": 166.9\n    }\n  ],\n  \"total_difference\": 2042.42\n}",
+  "latency_s": 3.44,
+  "input_tokens": 1005,
+  "output_tokens": 1483,
+  "model": "openai/gpt-oss-120b"
+}

@@ -1,0 +1,7 @@
+{
+  "text": "{\n  \"discrepancies\": [\n    {\n      \"code\": \"DMP-HAL\",\n      \"type\": \"price\",\n      \"contractor_amount\": 445.00,\n      \"adjuster_amount\": 317.54,\n      \"difference\": 127.46\n    },\n    {\n      \"code\": \"DOR-CAS\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 304.99,\n      \"adjuster_amount\": 143.03,\n      \"difference\": 161.96\n    },\n    {\n      \"code\": \"FLR-UND\",\n      \"type\": \"price\",\n      \"contractor_amount\": 756.61,\n      \"adjuster_amount\": 670.94,\n      \"difference\": 85.67\n    },\n    {\n      \"code\": \"ELC-OUT\",\n      \"type\": \"missing (in contractor estimate only)\",\n      \"contractor_amount\": 135.42,\n      \"adjuster_amount\": 0.00,\n      \"difference\": 135.42\n    },\n    {\n      \"code\": \"CON-MOV\",\n      \"type\": \"missing (in contractor estimate only)\",\n      \"contractor_amount\": 196.80,\n      \"adjuster_amount\": 0.00,\n      \"difference\": 196.80\n    }\n  ],\n  \"total_difference\": 707.32\n}",
+  "latency_s": 3.24,
+  "input_tokens": 1504,
+  "output_tokens": 1051,
+  "model": "openai/gpt-oss-120b"
+}

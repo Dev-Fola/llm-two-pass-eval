@@ -1,0 +1,7 @@
+{
+  "text": "{\n  \"discrepancies\": [\n    {\n      \"code\": \"FLR-RMV\",\n      \"type\": \"price\",\n      \"contractor_amount\": 104.68,\n      \"adjuster_amount\": 86.96,\n      \"difference\": 17.72\n    },\n    {\n      \"code\": \"CTN-MSK\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 134.40,\n      \"adjuster_amount\": 98.75,\n      \"difference\": 35.65\n    },\n    {\n      \"code\": \"DRY-INS\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 1180.49,\n      \"adjuster_amount\": 582.25,\n      \"difference\": 598.24\n    },\n    {\n      \"code\": \"DOR-CAS\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 117.92,\n      \"adjuster_amount\": 79.46,\n      \"difference\": 38.46\n    },\n    {\n      \"code\": \"BSB-INS\",\n      \"type\": \"missing (in contractor estimate only)\",\n      \"contractor_amount\": 632.22,\n      \"adjuster_amount\": 0,\n      \"difference\": 632.22\n    },\n    {\n      \"code\": \"EQP-DEC\",\n      \"type\": \"adjuster_only (in adjuster estimate only)\",\n      \"contractor_amount\": 0,\n      \"adjuster_amount\": 44.63,\n      \"difference\": -44.63\n    }\n  ],\n  \"total_difference\": 1277.66\n}",
+  "latency_s": 3.17,
+  "input_tokens": 1488,
+  "output_tokens": 1348,
+  "model": "openai/gpt-oss-120b"
+}

@@ -33,3 +33,12 @@ def test_parse_handles_code_fences_and_garbage():
     assert parse_report('```json\n{"discrepancies": [], "total_difference": 0}\n```') is not None
     assert parse_report("not json at all") is None
     assert score(None, TRUTH)["parsed"] is False
+
+
+def test_one_cent_tolerance_is_applied_consistently():
+    from scoring import within
+    # Every one of these is exactly 1 cent apart; float subtraction puts some just over 0.01
+    pairs = [(167.24, 167.25), (80.23, 80.24), (0.1, 0.11), (1318.85, 1318.86), (2564.81, 2564.82)]
+    assert all(within(a, b, 0.01) for a, b in pairs)
+    assert not within(167.23, 167.25, 0.01)
+    assert within(986.0, 986.99, 1.00) and not within(986.0, 987.02, 1.00)

@@ -86,14 +86,14 @@ chart = (alt.Chart(long).mark_bar().encode(
     color=alt.Color("Condition:N", scale=COLORS, legend=alt.Legend(orient="top", title=None)),
     tooltip=["Condition", "Metric", alt.Tooltip("Rate:Q", format=".1%")],
 ).properties(height=320))
-st.altair_chart(chart, use_container_width=True)
+st.altair_chart(chart, width="stretch")
 
 table = summary.drop(columns="mode").set_index("Condition").T
 fmt = {c: "{:.0%}" for c in RATE_COLS}
 fmt.update({"Tokens per claim": "{:,.0f}", "Model time per claim (s)": "{:.1f}",
             "Claims": "{:.0f}", "Invented line items": "{:.0f}"})
 st.dataframe(pd.DataFrame({c: [fmt[m].format(v) for m, v in table[c].items()] for c in table.columns},
-                          index=table.index), use_container_width=True)
+                          index=table.index), width="stretch")
 
 if "perfect_code_total" in sel.columns and sel["perfect_code_total"].notna().all():
     st.subheader("Variant: total added up in code")
@@ -124,7 +124,7 @@ show = pd.DataFrame({
     "Total right, two pass": claims["total_correct_two_pass"].astype(bool),
     "Tokens, two pass": claims["tokens_two_pass"].astype(int),
 })
-st.dataframe(show, hide_index=True, use_container_width=True, column_config={
+st.dataframe(show, hide_index=True, width="stretch", column_config={
     "Found, single": st.column_config.ProgressColumn(format="percent", min_value=0, max_value=1),
     "Found, two pass": st.column_config.ProgressColumn(format="percent", min_value=0, max_value=1),
 })

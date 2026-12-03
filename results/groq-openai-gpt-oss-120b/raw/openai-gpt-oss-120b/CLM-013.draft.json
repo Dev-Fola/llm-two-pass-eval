@@ -1,0 +1,7 @@
+{
+  "text": "{\n  \"discrepancies\": [\n    {\n      \"code\": \"INS-RMV\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 219.36,\n      \"adjuster_amount\": 114.05,\n      \"difference\": 105.31\n    }\n  ],\n  \"total_difference\": 105.31\n}",
+  "latency_s": 0.97,
+  "input_tokens": 1085,
+  "output_tokens": 240,
+  "model": "openai/gpt-oss-120b"
+}

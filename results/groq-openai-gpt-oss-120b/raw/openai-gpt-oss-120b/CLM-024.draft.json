@@ -1,0 +1,7 @@
+{
+  "text": "{\n  \"discrepancies\": [\n    {\n      \"code\": \"SUP-FEE\",\n      \"type\": \"adjuster_only\",\n      \"contractor_amount\": 0,\n      \"adjuster_amount\": 68.37,\n      \"difference\": -68.37\n    },\n    {\n      \"code\": \"CLN-FIN\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 390.45,\n      \"adjuster_amount\": 274.43,\n      \"difference\": 116.02\n    },\n    {\n      \"code\": \"CTN-MSK\",\n      \"type\": \"price\",\n      \"contractor_amount\": 104.27,\n      \"adjuster_amount\": 88.57,\n      \"difference\": 15.70\n    },\n    {\n      \"code\": \"CAB-DTC\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 1351.02,\n      \"adjuster_amount\": 742.32,\n      \"difference\": 608.70\n    },\n    {\n      \"code\": \"WTR-EXT\",\n      \"type\": \"missing\",\n      \"contractor_amount\": 795.53,\n      \"adjuster_amount\": 0,\n      \"difference\": 795.53\n    },\n    {\n      \"code\": \"BSB-INS\",\n      \"type\": \"missing\",\n      \"contractor_amount\": 1157.01,\n      \"adjuster_amount\": 0,\n      \"difference\": 1157.01\n    }\n  ],\n  \"total_difference\": 2624.59\n}",
+  "latency_s": 5.25,
+  "input_tokens": 1363,
+  "output_tokens": 1742,
+  "model": "openai/gpt-oss-120b"
+}

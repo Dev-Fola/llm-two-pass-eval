@@ -1,0 +1,7 @@
+{
+  "text": "{\n  \"discrepancies\": [\n    {\n      \"code\": \"CAB-DTC\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 408.58,\n      \"adjuster_amount\": 341.20,\n      \"difference\": 67.38\n    },\n    {\n      \"code\": \"CON-MOV\",\n      \"type\": \"price\",\n      \"contractor_amount\": 501.44,\n      \"adjuster_amount\": 402.80,\n      \"difference\": 98.64\n    },\n    {\n      \"code\": \"WTR-AMV\",\n      \"type\": \"price\",\n      \"contractor_amount\": 1703.35,\n      \"adjuster_amount\": 1246.30,\n      \"difference\": 457.05\n    },\n    {\n      \"code\": \"INS-BAT\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 126.86,\n      \"adjuster_amount\": 89.84,\n      \"difference\": 37.02\n    },\n    {\n      \"code\": \"BSB-RMV\",\n      \"type\": \"missing\",\n      \"contractor_amount\": 158.67,\n      \"adjuster_amount\": 0,\n      \"difference\": 158.67\n    },\n    {\n      \"code\": \"CLN-FIN\",\n      \"type\": \"missing\",\n      \"contractor_amount\": 167.24,\n      \"adjuster_amount\": 0,\n      \"difference\": 167.24\n    }\n  ],\n  \"total_difference\": 986.00\n}",
+  "latency_s": 3.05,
+  "input_tokens": 1433,
+  "output_tokens": 1251,
+  "model": "openai/gpt-oss-120b"
+}

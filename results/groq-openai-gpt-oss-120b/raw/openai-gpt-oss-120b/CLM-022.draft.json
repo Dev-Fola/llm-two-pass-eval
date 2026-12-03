@@ -1,0 +1,7 @@
+{
+  "text": "{\n  \"discrepancies\": [\n    {\n      \"code\": \"CAB-DTC\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 829.33,\n      \"adjuster_amount\": 580.39,\n      \"difference\": 248.94\n    }\n  ],\n  \"total_difference\": 248.94\n}",
+  "latency_s": 1.38,
+  "input_tokens": 1066,
+  "output_tokens": 345,
+  "model": "openai/gpt-oss-120b"
+}

@@ -1,0 +1,7 @@
+{
+  "text": "{\n  \"discrepancies\": [\n    {\n      \"code\": \"PNT-WAL\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 1703.44,\n      \"adjuster_amount\": 1326.05,\n      \"difference\": 377.39\n    },\n    {\n      \"code\": \"WTR-AMV\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 851.12,\n      \"adjuster_amount\": 726.88,\n      \"difference\": 124.24\n    },\n    {\n      \"code\": \"DRY-TXT\",\n      \"type\": \"price\",\n      \"contractor_amount\": 546.33,\n      \"adjuster_amount\": 471.83,\n      \"difference\": 74.5\n    },\n    {\n      \"code\": \"WTR-EXT\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 581.26,\n      \"adjuster_amount\": 328.74,\n      \"difference\": 252.52\n    },\n    {\n      \"code\": \"ELC-OUT\",\n      \"type\": \"missing (in contractor estimate only)\",\n      \"contractor_amount\": 270.98,\n      \"adjuster_amount\": 0,\n      \"difference\": 270.98\n    },\n    {\n      \"code\": \"DRY-INS\",\n      \"type\": \"missing (in contractor estimate only)\",\n      \"contractor_amount\": 1668.16,\n      \"adjuster_amount\": 0,\n      \"difference\": 1668.16\n    },\n    {\n      \"code\": \"INS-RMV\",\n      \"type\": \"missing (in contractor estimate only)\",\n      \"contractor_amount\": 55.58,\n      \"adjuster_amount\": 0,\n      \"difference\": 55.58\n    }\n  ],\n  \"total_difference\": 2823.37\n}",
+  "latency_s": 4.22,
+  "input_tokens": 1084,
+  "output_tokens": 1677,
+  "model": "openai/gpt-oss-120b"
+}

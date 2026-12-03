@@ -1,0 +1,7 @@
+{
+  "text": "{\n  \"discrepancies\": [\n    {\n      \"code\": \"WTR-ANT\",\n      \"type\": \"missing\",\n      \"contractor_amount\": 169.93,\n      \"adjuster_amount\": 0,\n      \"difference\": 169.93\n    },\n    {\n      \"code\": \"CLN-FIN\",\n      \"type\": \"missing\",\n      \"contractor_amount\": 136.07,\n      \"adjuster_amount\": 0,\n      \"difference\": 136.07\n    },\n    {\n      \"code\": \"WTR-DHU\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 1655.28,\n      \"adjuster_amount\": 1195.48,\n      \"difference\": 459.80\n    },\n    {\n      \"code\": \"DRY-RMV\",\n      \"type\": \"quantity\",\n      \"contractor_amount\": 614.59,\n      \"adjuster_amount\": 392.06,\n      \"difference\": 222.53\n    }\n  ],\n  \"total_difference\": 988.33\n}",
+  "latency_s": 3.27,
+  "input_tokens": 1160,
+  "output_tokens": 1177,
+  "model": "openai/gpt-oss-120b"
+}

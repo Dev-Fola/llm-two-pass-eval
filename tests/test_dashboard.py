@@ -93,7 +93,8 @@ def test_app_switches_between_models():
             w.writerows(dict(r, model="test:model") for r in rows)
         at = AppTest.from_file(str(ROOT / "dashboard" / "app.py"), default_timeout=60).run()
         box = at.sidebar.selectbox[0]
-        assert len(box.options) == 2
+        assert len(box.options) == len(data.list_runs())
+        assert "test:model (local, Ollama)" in box.options
         box.set_value("test:model (local, Ollama)").run()
         assert not at.exception, at.exception
         assert "test:model" in at.caption[0].value

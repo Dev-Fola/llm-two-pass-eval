@@ -1,0 +1,9 @@
+claim_id,mode,model,parsed,expected,found,hallucinated,amount_correct,type_correct,recall,precision,total_correct,perfect,input_tokens,output_tokens,latency_s
+CLM-001,single_pass,llama3.2:3b,True,8,5,2,0,0,0.625,0.7143,False,False,905,425,119.83
+CLM-001,two_pass,llama3.2:3b,True,8,8,6,0,0,1.0,0.5714,False,False,2257,1436,305.62
+CLM-002,single_pass,llama3.2:3b,True,7,6,8,0,0,0.8571,0.4286,False,False,1037,1100,187.0
+CLM-002,two_pass,llama3.2:3b,True,7,6,8,0,0,0.8571,0.4286,False,False,3196,2188,466.64
+CLM-003,single_pass,llama3.2:3b,True,3,2,9,0,0,0.6667,0.1818,False,False,1258,846,170.18
+CLM-003,two_pass,llama3.2:3b,True,3,2,4,0,0,0.6667,0.3333,False,False,3384,1318,319.86
+CLM-004,single_pass,llama3.2:3b,True,5,4,3,0,0,0.8,0.5714,False,False,880,551,98.54
+CLM-004,two_pass,llama3.2:3b,True,5,4,7,0,0,0.8,0.3636,False,False,2333,1471,285.1

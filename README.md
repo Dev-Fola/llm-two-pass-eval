@@ -26,7 +26,27 @@ Model: `gemini-3.1-flash-lite` (free tier) · 25 claims · 139 planted discrepan
 | Tokens per claim | 1,582 | 3,609 (2.3x) |
 | Model time per claim | 6.7 s | 18.5 s |
 
-**More models:** the same claims can be run through an open model on Groq's free tier, Gemma on the same Gemini key, or a local model with [Ollama](#second-model-a-local-model-through-ollama). `results/SUMMARY.md` has a model-by-model comparison that gains a column for each model run.
+### Second model: does the pattern hold?
+
+Same 25 claims, same prompts, temperature 0, all free:
+
+| | Gemini 3.1 Flash-Lite<br>(Gemini API) | gpt-oss-120b<br>(open model, Groq) | Llama 3.2 3B<br>(open model, laptop) |
+|---|---|---|---|
+| Claims run | 25 | 25 | 4 (pilot) |
+| Fully correct, single pass | 80% | 20% | 0% |
+| Fully correct, two pass | 88% | 40% | 0% |
+| ...with the total added up in code | 92% | 40% | 0% |
+| Claims the audit fixed / broke | 4 / 2 | 5 / 0 | 0 / 0 |
+| Discrepancies found (two pass) | 100% | 99% | 87% |
+| Line differences correct (two pass) | 99% | 85% | 0% |
+| Invented line items (two pass) | 0 | 0 | 25 |
+
+- **The audit helped the weaker model more, and broke nothing.** gpt-oss-120b doubled from 20% to 40% fully correct, with 5 claims fixed and none broken. The audit's value grows as the drafter gets less reliable.
+- **Finding the problems isn't the bottleneck; the arithmetic is.** gpt-oss found 99% of the planted discrepancies but miscalculated 15% of the line amounts (19 lines, off by 2 cents to $2, mostly quantity × price). Adding up the total in code didn't help here because the errors are inside the lines. The fix that follows is the same one finding 4 points to, pushed further: have code compute each line's difference from the quantities and prices too, and let the model only find and classify.
+- **A laptop-sized model can't do this task.** Llama 3.2 3B, run locally through Ollama on an 8 GB machine, got every line amount wrong and invented 22–25 line items. This is a 4-claim pilot: the run was stopped because the audit prompt was too slow on 8 GB of RAM. Still, the pattern was the same on every claim.
+- **Caveats:** gpt-oss ran with reasoning effort set to low to fit the free tier's tokens-per-minute limit, so more reasoning might close part of the arithmetic gap. One run per model; directional, not definitive. A Gemma 4 run was attempted but abandoned after 3 claims because the free endpoint was overloaded. While adding these models I found and fixed a scoring bug: money was compared as floating-point numbers, so a miss of exactly 1 cent sometimes failed the 1-cent tolerance. Amounts are now compared in whole cents. That changed one gpt-oss claim (36% to 40% two-pass) and none of the Gemini results.
+
+Full model comparison: [`results/SUMMARY.md`](results/SUMMARY.md#model-comparison). Raw responses and per-claim scores for each model are in `results/groq-openai-gpt-oss-120b/` and `results/ollama-llama3.2-3b/`.
 
 Full output: [`results/SUMMARY.md`](results/SUMMARY.md), [`results/VARIANTS.md`](results/VARIANTS.md), per-claim scores in [`results/results.csv`](results/results.csv), and every raw model response in `results/raw/`.
 
@@ -229,7 +249,7 @@ Dockerfile               runs the eval in a container
 ## Limitations
 
 - **Synthetic data.** Real estimates are messier: scanned PDFs, inconsistent codes, notes in the margins. These results are a clean baseline, not a production guarantee.
-- **One measured model so far.** Only Gemini has been run on these claims. The Ollama path is built and tested but not yet run with a real local model, so don't generalize beyond Gemini until it has been.
+- **Three models, one run each.** Gemini Flash-Lite and gpt-oss-120b ran all 25 claims; Llama 3.2 3B is a 4-claim pilot. Treat the cross-model results as directional.
 - **The auditor sees the draft.** It can anchor on the draft's mistakes. A blind second pass followed by a comparison is a variant worth testing.
 - **25 claims** is enough to see large effects, not small ones.
 

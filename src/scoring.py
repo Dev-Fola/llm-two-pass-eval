@@ -25,6 +25,13 @@ def parse_report(text: str) -> dict | None:
     return data
 
 
+def within(a: float, b: float, tolerance: float) -> bool:
+    """Compare money in whole cents. Plain float subtraction can't represent most cent values
+    exactly (167.25 - 167.24 is 0.01000000000002), so a 1-cent miss would sometimes fail a
+    1-cent tolerance and sometimes pass it."""
+    return round(abs(a - b) * 100) <= round(tolerance * 100)
+
+
 def _num(x) -> float | None:
     try:
         return float(str(x).replace("$", "").replace(",", ""))
@@ -51,13 +58,13 @@ def score(report: dict | None, truth: dict) -> dict:
     for c in found:
         p, t = predicted[c], expected[c]
         diff = _num(p.get("difference"))
-        if diff is not None and abs(diff - t["difference"]) <= AMOUNT_TOLERANCE:
+        if diff is not None and within(diff, t["difference"], AMOUNT_TOLERANCE):
             amount_correct += 1
         if str(p.get("type", "")).strip().lower() == t["type"]:
             type_correct += 1
 
     total = _num(report.get("total_difference"))
-    total_correct = total is not None and abs(total - truth["total_difference"]) <= TOTAL_TOLERANCE
+    total_correct = total is not None and within(total, truth["total_difference"], TOTAL_TOLERANCE)
     recall = len(found) / len(expected) if expected else 1.0
     precision = len(found) / len(predicted) if predicted else (1.0 if not expected else 0.0)
     perfect = (len(found) == len(expected) and not hallucinated
