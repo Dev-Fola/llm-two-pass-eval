@@ -4,7 +4,7 @@ An evaluation of the **draft-then-audit** pattern for LLM document analysis.
 
 [![tests](https://github.com/Dev-Fola/llm-two-pass-eval/actions/workflows/tests.yml/badge.svg)](https://github.com/Dev-Fola/llm-two-pass-eval/actions/workflows/tests.yml)
 
-**Live dashboard:** [llm-two-pass-eval-d2neboqdn7u9mjhqpwvgpg.streamlit.app](https://llm-two-pass-eval.streamlit.app/). Filter by claim and see what the audit fixed and what it broke.
+**Live dashboard:** [llm-two-pass-eval.streamlit.app](https://llm-two-pass-eval.streamlit.app/). Filter by claim and see what the audit fixed and what it broke.
 
 In a product I built for insurance claims, one model call drafts an analysis and a second call audits it before anything reaches a customer. The audit doubles the cost per claim. This project measures whether it's worth it, on a task where the correct answer is known exactly.
 
