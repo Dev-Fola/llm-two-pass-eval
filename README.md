@@ -43,7 +43,7 @@ Same 25 claims, same prompts, temperature 0, all free:
 
 - **The audit helped the weaker model more, and broke nothing.** gpt-oss-120b doubled from 20% to 40% fully correct, with 5 claims fixed and none broken. The audit's value grows as the drafter gets less reliable.
 - **Finding the problems isn't the bottleneck; the arithmetic is.** gpt-oss found 99% of the planted discrepancies but miscalculated 15% of the line amounts (19 lines, off by 2 cents to $2, mostly quantity × price). Adding up the total in code didn't help here because the errors are inside the lines. The fix that follows is the same one finding 4 points to, pushed further: have code compute each line's difference from the quantities and prices too, and let the model only find and classify.
-- **A laptop-sized model can't do this task.** Llama 3.2 3B, run locally through Ollama on an 8 GB machine, got every line amount wrong and invented 22–25 line items. This is a 4-claim pilot: the run was stopped because the audit prompt was too slow on 8 GB of RAM. Still, the pattern was the same on every claim.
+- **A laptop-sized model can't do this task.** Llama 3.2 3B, run locally through Ollama on an 8 GB machine, got every line amount wrong and invented line items that weren't there: 22 with one pass and 25 with two, across the 4 claims. This is a 4-claim pilot: the run was stopped because the audit prompt was too slow on 8 GB of RAM. Still, the pattern was the same on every claim.
 - **Caveats:** gpt-oss ran with reasoning effort set to low to fit the free tier's tokens-per-minute limit, so more reasoning might close part of the arithmetic gap. One run per model; directional, not definitive. A Gemma 4 run was attempted but abandoned after 3 claims because the free endpoint was overloaded. While adding these models I found and fixed a scoring bug: money was compared as floating-point numbers, so a miss of exactly 1 cent sometimes failed the 1-cent tolerance. Amounts are now compared in whole cents. That changed one gpt-oss claim (36% to 40% two-pass) and none of the Gemini results.
 
 Full model comparison: [`results/SUMMARY.md`](results/SUMMARY.md#model-comparison). Raw responses and per-claim scores for each model are in `results/groq-openai-gpt-oss-120b/` and `results/ollama-llama3.2-3b/`.
@@ -56,11 +56,11 @@ Full output: [`results/SUMMARY.md`](results/SUMMARY.md), [`results/VARIANTS.md`]
 2. **It fixed the most expensive mistakes.** In two claims the drafter skipped an entire line item, worth $632 and $1,211. The auditor caught both. Omissions are the errors that cost a contractor the most money, and they're what the second pass is best at.
 3. **It broke arithmetic that was already right.** In one claim the auditor re-added correct line items and landed $20 off. In another it replaced a correct amount ($149.49) with an unrounded one ($149.4545). Asking a model to "recompute everything" invites it to redo good work badly.
 4. **The best design combines both.** Let the model find and classify discrepancies, and let code do the adding. Recomputing the total in code (from the model's own line items, no extra API calls) lifted the two-pass result to **92%**.
-5. **Restraint was never the problem.** Neither pass invented a single line item across 25 claims.
+5. **Restraint was never the problem for Gemini.** Neither pass invented a single line item across 25 claims (the 3B local model did; see above).
 
 **Recommendation:** for documents where errors cost money, use draft → audit → deterministic math checks. Use the model for judgment and matching, and keep arithmetic in code.
 
-These are directional results from 25 claims on one model. The net gain is 3 claims, so treat it as evidence for the pattern, not a precise benchmark.
+The findings above are for the main model (Gemini 3.1 Flash-Lite) on 25 claims; the other two models are summarized earlier. The net gain is 3 claims, so treat these as evidence for the pattern, not a precise benchmark.
 
 ## The task
 
@@ -96,7 +96,7 @@ Temperature is 0 and the response format is JSON for both passes.
 
 ## Run it yourself (free)
 
-Requires Python 3.10+ and a free Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
+Requires Python 3.11+ and a free Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
 
 ```bash
 pip install -r requirements.txt
